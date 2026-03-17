@@ -39,7 +39,7 @@ public class RoomManager : MonoBehaviourPunCallbacks
 
     public override void OnJoinedRoom()
     {
-        Debug.Log("Entramos a la sala: " + roomCode);
+        Debug.Log("Entramos a la sala...");
     }
 
     public override void OnDisconnected(DisconnectCause cause)
