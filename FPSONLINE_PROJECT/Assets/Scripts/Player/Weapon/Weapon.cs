@@ -43,6 +43,10 @@ public class Weapon : MonoBehaviourPun
     public int currentAmmoinMag = 30;
     public TextMeshProUGUI ammoText;
 
+    [Space(10)]
+    [Header("Hit and Kills Manager")]
+    public PlayerHitAndKillsManager playerHitAndKillsManager;
+
     void Start()
     {
         UpdateAmmoUI();
@@ -108,10 +112,18 @@ public class Weapon : MonoBehaviourPun
 
             if (hit.transform.gameObject.CompareTag("Player"))
             {
-                hit.transform.gameObject.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.All, damagePerShot);
+                hit.transform.gameObject.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.AllBuffered, damagePerShot);
                 PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
 
-            } 
+                if (hit.transform.GetComponent<PlayerHealth>().health <= 0)
+                {
+                    playerHitAndKillsManager.GetKill();
+                }
+                else
+                {
+                    playerHitAndKillsManager.GetHit();
+                }
+            }
             else
             {
                 PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);

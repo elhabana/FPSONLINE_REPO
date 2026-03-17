@@ -20,7 +20,7 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public Transform spawnPoint;
     private string currentName;
 
-
+    public static RoomManager Instance;
 
     void Start()
     {
@@ -68,6 +68,11 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public override void OnDisconnected(DisconnectCause cause)
     {
         Debug.Log(currentName + " salió por : " + cause);
+    }
+
+    public void RespawnPlayer()
+    {
+        PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
     }
 
 }

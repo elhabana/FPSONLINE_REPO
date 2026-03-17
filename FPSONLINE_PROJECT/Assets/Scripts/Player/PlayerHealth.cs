@@ -6,7 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviourPun
 {
     
     [Header("Health Setup")]
@@ -14,7 +14,7 @@ public class PlayerHealth : MonoBehaviour
 
     [Space(10)]
     [Header("UI Setup")]
-    private int health;
+    [HideInInspector]public int health;
     public TextMeshProUGUI healthText;
     public GameObject healthBarFill; 
 
@@ -40,7 +40,24 @@ public class PlayerHealth : MonoBehaviour
     public void RPC_TakeDamage(int _damage)
     {
         health = Mathf.Max(0, health - _damage);
-        UpdateUI();
+
+        if (photonView.IsMine)
+        {
+            UpdateUI();
+
+            if (health <= 0)
+            {
+                RoomManager.Instance.RespawnPlayer();
+                PhotonNetwork.Destroy(gameObject);
+            }
+
+        }
+        else 
+
+            if (health <= 0)
+            {
+                gameObject.SetActive(false);
+            }   
     }
 
 }
