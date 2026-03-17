@@ -1,6 +1,10 @@
 using UnityEngine;
 using Photon.Pun;
 using TMPro;
+using UnityEngine.UI;
+using System.Collections;
+using System.Collections.Generic;
+
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -36,7 +40,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void RPC_TakeDamage(int _damage)
     {
-        health = Mathf.Max(0, health -= _damage);
+        health = Mathf.Max(0, health -= (int)_damage);
         UpdateUI();
     }
 
