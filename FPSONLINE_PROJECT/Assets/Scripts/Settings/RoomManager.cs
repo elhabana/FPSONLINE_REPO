@@ -18,14 +18,13 @@ public class RoomManager : MonoBehaviourPunCallbacks
     [Space(10)]
     public GameObject player;
     public Transform spawnPoint;
+    private string currentName;
+
 
 
     void Start()
     {
-        // 1- Vamos a  conectar al servidor de Photon
-
-        Debug.Log("Conectado al servidor de Photon...");
-        PhotonNetwork.ConnectUsingSettings();
+        // 0- Elegir un nombre de usuario.
 
         // 2- Nos unimos a una sala (mira todas las salas disponibles)
         
@@ -33,31 +32,42 @@ public class RoomManager : MonoBehaviourPunCallbacks
 
         // 4- Añadimos al jugador en la escena (cuando ya estamos dentro de la partida)
     }
+    
 
+    public void ChangeName(string _name)
+    {
+        currentName = _name;
+    }
 
+    public void ConnectToServer()
+    {
+        Debug.Log(currentName + " está conectado con el servidor de Photon...");
+        PhotonNetwork.ConnectUsingSettings();
+    }
 
     public override void OnConnectedToMaster()
     {
-        Debug.Log("Entrando a la lobby...");
+        Debug.Log(currentName + " entró al servidor de Photon...");
         PhotonNetwork.JoinLobby();
     }
     
     public override void OnJoinedLobby()
     {
-        Debug.Log("Entrando a la sala o creando una nueva...");
+        Debug.Log(currentName + " entró al lobby...");
         PhotonNetwork.JoinOrCreateRoom(roomCode, null, null);
     }
 
     public override void OnJoinedRoom()
     {
-        Debug.Log("Entramos a la sala...");
+        Debug.Log(currentName + " entró a la sala...");
         PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
         roomCamera.SetActive(false);
+        PhotonNetwork.LocalPlayer.NickName = currentName;
     }
 
     public override void OnDisconnected(DisconnectCause cause)
     {
-        Debug.Log(" Desconectado: " + cause);
+        Debug.Log(currentName + " salió por : " + cause);
     }
 
 }
