@@ -17,6 +17,7 @@ public class PlayerHitAndKillsManager : MonoBehaviour
         hitMarkerAnimation.Play();
 
         hitMarkerAudioSource.pitch = Random.Range(0.85f, 1.75f);
+        hitMarkerAudioSource.volume = 0.5f;
 
         hitMarkerAudioSource.Stop();
         hitMarkerAudioSource.Play();
@@ -28,6 +29,7 @@ public class PlayerHitAndKillsManager : MonoBehaviour
         killMarkerAnimation.Play();
 
         killMarkerAudioSource.pitch = Random.Range(0.85f, 1.75f);
+        killMarkerAudioSource.volume = 0.5f;
 
         killMarkerAudioSource.Stop();
         killMarkerAudioSource.Play();

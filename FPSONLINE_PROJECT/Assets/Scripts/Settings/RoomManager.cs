@@ -5,6 +5,7 @@ using Photon.Realtime;
 
 public class RoomManager : MonoBehaviourPunCallbacks
 {
+    public static RoomManager Instance;
 
     [Header("Room Settings")]
 
@@ -20,7 +21,10 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public Transform spawnPoint;
     private string currentName;
 
-    public static RoomManager Instance;
+    void Awake()
+    {
+            Instance = this;
+    }
 
     void Start()
     {
@@ -72,7 +76,8 @@ public class RoomManager : MonoBehaviourPunCallbacks
 
     public void RespawnPlayer()
     {
-        PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
+        GameObject _player = PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
+        
     }
 
 }
