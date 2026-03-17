@@ -397,7 +397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ac4de3d63e8bae43a91f88eb5d416c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxHealth: 0
+  maxHealth: 100
   healthText: {fileID: 8340137006605377891}
   healthBarFill: {fileID: 4408303156400076176}
 --- !u!1 &3211116614110531668
