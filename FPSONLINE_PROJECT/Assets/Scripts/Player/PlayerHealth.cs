@@ -30,7 +30,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void UpdateUI()
     {
-        healthText.text = $"{health} / {maxHealth}";
+        healthText.text = $"{health}";
         float width = (float)health / maxHealth * 500f;
         barRect.sizeDelta = new Vector2(width, barRect.sizeDelta.y);
         

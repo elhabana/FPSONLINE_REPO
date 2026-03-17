@@ -3,11 +3,12 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
     [Header("Movement")]
-    public float walkSpeed = 8f;
+    public float walkSpeed = 10f;
     public float maxVelocityChange = 12f;
 
     [Header("Jumping")]
-    public float jumpForce = 6f;
+    public float jumpForce = 12f;
+    public float extraGravity = 3f;
 
     private Vector2 input;
     private Rigidbody rb;
@@ -25,6 +26,10 @@ public class Movement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        }
+        else
+        {
+            rb.AddForce(Vector3.down * extraGravity, ForceMode.Acceleration);
         }
     }
 
@@ -44,7 +49,7 @@ public class Movement : MonoBehaviour
         velocityChange.z = Mathf.Clamp(velocityChange.z, -maxVelocityChange, maxVelocityChange);
         velocityChange.y = 0f;
 
-        return input.magnitude > 0.1f ? velocityChange : Vector3.zero;
+        return velocityChange;
     }
 
     void OnCollisionStay(Collision collision)
