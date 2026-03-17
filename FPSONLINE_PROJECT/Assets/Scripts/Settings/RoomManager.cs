@@ -6,9 +6,20 @@ using Photon.Realtime;
 public class RoomManager : MonoBehaviourPunCallbacks
 {
 
+    [Header("Room Settings")]
+
+    [Space(10)]
     public string roomCode = "Map1";
-    
-    
+    public GameObject roomCamera;
+
+
+    [Header("Player Settings")]
+
+    [Space(10)]
+    public GameObject player;
+    public Transform spawnPoint;
+
+
     void Start()
     {
         // 1- Vamos a  conectar al servidor de Photon
@@ -40,6 +51,8 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public override void OnJoinedRoom()
     {
         Debug.Log("Entramos a la sala...");
+        PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
+        roomCamera.SetActive(false);
     }
 
     public override void OnDisconnected(DisconnectCause cause)
