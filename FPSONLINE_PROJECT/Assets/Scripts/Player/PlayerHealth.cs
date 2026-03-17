@@ -57,6 +57,7 @@ public class PlayerHealth : MonoBehaviourPun
             if (health <= 0)
             {
                 gameObject.SetActive(false);
+                Destroy(gameObject);
             }   
     }
 
