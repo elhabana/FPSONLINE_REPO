@@ -3,11 +3,11 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
     [Header("Movement")]
-    public float walkSpeed = 4f;
-    public float maxVelocityChange = 10f;
+    public float walkSpeed = 8f;
+    public float maxVelocityChange = 12f;
 
     [Header("Jumping")]
-    public float jumpForce = 5f;
+    public float jumpForce = 6f;
 
     private Vector2 input;
     private Rigidbody rb;
@@ -44,7 +44,7 @@ public class Movement : MonoBehaviour
         velocityChange.z = Mathf.Clamp(velocityChange.z, -maxVelocityChange, maxVelocityChange);
         velocityChange.y = 0f;
 
-        return input.magnitude > 0.5f ? velocityChange : Vector3.zero;
+        return input.magnitude > 0.1f ? velocityChange : Vector3.zero;
     }
 
     void OnCollisionStay(Collision collision)
