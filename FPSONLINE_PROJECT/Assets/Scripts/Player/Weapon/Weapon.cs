@@ -2,8 +2,12 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using Photon.Pun;
+using TMPro;
+using UnityEngine.UI;
+using System;
 
-public class Weapon : MonoBehaviour
+
+public class Weapon : MonoBehaviourPun
 {
     [Header("Weapon Stats")]
     public float fireRate = 15f;
@@ -26,6 +30,10 @@ public class Weapon : MonoBehaviour
     [Header("Hit Effects")]
     public GameObject concreteHitEffectPrefab;
     public GameObject playerHitEffectPrefab;
+    public Transform shootPointeffectPrefab;
+    public GameObject shootPointLightPrefab;
+    public PhotonPlayerSoundsManager photonPlayerSoundsManager;
+    public byte shootSoundIndex = 0; 
 
     void Update()
     {
@@ -40,12 +48,18 @@ public class Weapon : MonoBehaviour
 
     }
 
-
+    [PunRPC]
     void HitscanShoot()
     {
         anim.clip = shootClip;
         anim.Stop();
         anim.Play();
+
+        photonPlayerSoundsManager.photonView.RPC("RPC_PlayShootSound", RpcTarget.All, shootSoundIndex);
+
+        GameObject shootPointEffect = Instantiate(shootPointLightPrefab, shootPointeffectPrefab.position, shootPointeffectPrefab.rotation);
+        shootPointEffect.transform.SetParent(shootPointeffectPrefab);
+        Destroy(shootPointEffect, 0.3f);
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         RaycastHit hit;
