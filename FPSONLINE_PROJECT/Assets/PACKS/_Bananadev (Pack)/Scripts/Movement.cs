@@ -4,6 +4,7 @@ public class Movement : MonoBehaviour
 {
     [Header("Movement")]
     public float walkSpeed = 10f;
+    public float sprintSpeed = 15f;
     public float maxVelocityChange = 12f;
 
     [Header("Jumping")]
@@ -13,6 +14,7 @@ public class Movement : MonoBehaviour
     private Vector2 input;
     private Rigidbody rb;
     private bool isGrounded;
+    private bool isSprinting;
 
     void Start()
     {
@@ -22,6 +24,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+        isSprinting = Input.GetKey(KeyCode.LeftShift);
         
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
@@ -42,7 +45,10 @@ public class Movement : MonoBehaviour
 
     Vector3 CalculateMovement()
     {
-        Vector3 targetVelocity = transform.TransformDirection(new Vector3(input.x, 0f, input.y)) * walkSpeed;
+
+        float _speedToUse = isSprinting ? sprintSpeed : walkSpeed;
+
+        Vector3 targetVelocity = transform.TransformDirection(new Vector3(input.x, 0f, input.y)) * _speedToUse;
         Vector3 velocityChange = targetVelocity - rb.linearVelocity;
 
         velocityChange.x = Mathf.Clamp(velocityChange.x, -maxVelocityChange, maxVelocityChange);

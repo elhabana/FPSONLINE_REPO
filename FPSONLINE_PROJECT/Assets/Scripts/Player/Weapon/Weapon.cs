@@ -22,7 +22,10 @@ public class Weapon : MonoBehaviour
     [Header("Camera References")]
     public Transform cameraTransform;
 
-    
+    [Space(10)]
+    [Header("Hit Effects")]
+    public GameObject concreteHitEffectPrefab;
+    public GameObject playerHitEffectPrefab;
 
     void Update()
     {
@@ -49,10 +52,20 @@ public class Weapon : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, hitscanDistance))
         {
+            Quaternion hitRotation = Quaternion.LookRotation(hit.normal);
+
+
             if (hit.transform.gameObject.CompareTag("Player"))
             {
                 hit.transform.gameObject.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.All, damagePerShot);
+                PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
+
+            } 
+            else
+            {
+                PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);
             }
+
         }
     }
 }
