@@ -1974,7 +1974,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 870a5ea6619dab74aaa29be0f9bb8c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireRate: 15
+  fireRate: 10
   damagePerShot: 25
   hitscanDistance: 150
   anim: {fileID: 4535622176522273553}

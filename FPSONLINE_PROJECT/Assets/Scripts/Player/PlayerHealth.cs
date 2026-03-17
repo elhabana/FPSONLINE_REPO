@@ -37,10 +37,9 @@ public class PlayerHealth : MonoBehaviour
     }
 
     [PunRPC]
-
     public void RPC_TakeDamage(int _damage)
     {
-        health = Mathf.Max(0, health -= (int)_damage);
+        health = Mathf.Max(0, health - _damage);
         UpdateUI();
     }
 

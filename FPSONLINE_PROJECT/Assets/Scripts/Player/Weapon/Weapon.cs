@@ -7,7 +7,7 @@ public class Weapon : MonoBehaviour
 {
     [Header("Weapon Stats")]
     public float fireRate = 15f;
-    public float damagePerShot  = 25f;
+    public int damagePerShot = 25;
     public float hitscanDistance = 150f;
     private float timeUntilAllowNextShot;
 
