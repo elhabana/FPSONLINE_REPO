@@ -760,7 +760,8 @@ MonoBehaviour:
   roomCode: Map1
   roomCamera: {fileID: 1106446735}
   player: {fileID: 1745377562278989244, guid: 3894e5db5d27511448497453dbc0552f, type: 3}
-  spawnPoint: {fileID: 296919690}
+  spawnPoints:
+  - {fileID: 296919690}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0

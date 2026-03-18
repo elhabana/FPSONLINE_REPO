@@ -18,7 +18,7 @@ public class RoomManager : MonoBehaviourPunCallbacks
 
     [Space(10)]
     public GameObject player;
-    public Transform spawnPoint;
+    public Transform[] spawnPoints;
     private string currentName;
 
     void Awake()
@@ -63,8 +63,10 @@ public class RoomManager : MonoBehaviourPunCallbacks
 
     public override void OnJoinedRoom()
     {
+    
         Debug.Log(currentName + " entró a la sala...");
-        PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
+        Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        PhotonNetwork.Instantiate(player.name, spawn.position, Quaternion.identity);
         roomCamera.SetActive(false);
         PhotonNetwork.LocalPlayer.NickName = currentName;
     }
@@ -76,7 +78,9 @@ public class RoomManager : MonoBehaviourPunCallbacks
 
     public void RespawnPlayer()
     {
-        GameObject _player = PhotonNetwork.Instantiate(player.name, spawnPoint.position, Quaternion.identity);
+
+        Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        GameObject _player = PhotonNetwork.Instantiate(player.name, spawn.position, Quaternion.identity);
         
     }
 
