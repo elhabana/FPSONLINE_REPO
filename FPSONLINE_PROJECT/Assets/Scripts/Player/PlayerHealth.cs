@@ -48,17 +48,10 @@ public class PlayerHealth : MonoBehaviourPun
             if (health <= 0)
             {
                 RoomManager.Instance.RespawnPlayer();
-                Destroy(gameObject);
+                PhotonNetwork.Destroy(gameObject);
             }
 
-        }
-        else 
-
-            if (health <= 0)
-            {
-                gameObject.SetActive(false);
-                Destroy(gameObject);
-            }   
+        }  
     }
 
 }
