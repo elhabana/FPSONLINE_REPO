@@ -287,7 +287,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -752,8 +752,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d2f16c74813832488c30e8b7d17a416, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  hitMarkerObject: {fileID: 817776832887318153}
   hitMarkerAnimation: {fileID: 5236860000138043282}
   hitMarkerAudioSource: {fileID: 6762590481020830664}
+  killMarkerObject: {fileID: 7022997599087089171}
   killMarkerAnimation: {fileID: 6625219746770990586}
   killMarkerAudioSource: {fileID: 1138987568986962325}
 --- !u!1 &2791194688802540294
@@ -1539,7 +1541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5188679, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.5188679, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
