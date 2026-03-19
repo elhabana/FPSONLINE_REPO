@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 127955953}
   - component: {fileID: 127955952}
   - component: {fileID: 127955951}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 201392996}
   - component: {fileID: 201392995}
   - component: {fileID: 201392994}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384,7 +384,7 @@ GameObject:
   - component: {fileID: 248665738}
   - component: {fileID: 248665737}
   - component: {fileID: 248665736}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -495,7 +495,7 @@ GameObject:
   - component: {fileID: 284812157}
   - component: {fileID: 284812156}
   - component: {fileID: 284812155}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -810,7 +810,7 @@ GameObject:
   - component: {fileID: 375437028}
   - component: {fileID: 375437027}
   - component: {fileID: 375437026}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1279,7 +1279,7 @@ GameObject:
   - component: {fileID: 634414205}
   - component: {fileID: 634414204}
   - component: {fileID: 634414203}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1493,7 +1493,7 @@ GameObject:
   - component: {fileID: 651987405}
   - component: {fileID: 651987404}
   - component: {fileID: 651987403}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1663,7 +1663,7 @@ GameObject:
   - component: {fileID: 687480133}
   - component: {fileID: 687480132}
   - component: {fileID: 687480131}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1774,7 +1774,7 @@ GameObject:
   - component: {fileID: 695856903}
   - component: {fileID: 695856902}
   - component: {fileID: 695856901}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (26)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2179,7 +2179,7 @@ GameObject:
   - component: {fileID: 744809149}
   - component: {fileID: 744809148}
   - component: {fileID: 744809147}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2290,7 +2290,7 @@ GameObject:
   - component: {fileID: 810592650}
   - component: {fileID: 810592649}
   - component: {fileID: 810592648}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2401,7 +2401,7 @@ GameObject:
   - component: {fileID: 891461627}
   - component: {fileID: 891461626}
   - component: {fileID: 891461625}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2512,7 +2512,7 @@ GameObject:
   - component: {fileID: 912571115}
   - component: {fileID: 912571114}
   - component: {fileID: 912571113}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2698,7 +2698,7 @@ GameObject:
   - component: {fileID: 1001055267}
   - component: {fileID: 1001055266}
   - component: {fileID: 1001055265}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2809,7 +2809,7 @@ GameObject:
   - component: {fileID: 1001187932}
   - component: {fileID: 1001187931}
   - component: {fileID: 1001187930}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3028,7 +3028,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 0
+  m_Antialiasing: 1
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0
@@ -3224,7 +3224,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1228338881}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lights
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3423,7 +3423,7 @@ GameObject:
   - component: {fileID: 1342397155}
   - component: {fileID: 1342397154}
   - component: {fileID: 1342397153}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (27)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3737,7 +3737,7 @@ GameObject:
   - component: {fileID: 1435374016}
   - component: {fileID: 1435374015}
   - component: {fileID: 1435374014}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3848,7 +3848,7 @@ GameObject:
   - component: {fileID: 1442733342}
   - component: {fileID: 1442733341}
   - component: {fileID: 1442733340}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (25)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4256,7 +4256,7 @@ GameObject:
   - component: {fileID: 1534285226}
   - component: {fileID: 1534285225}
   - component: {fileID: 1534285224}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4774,7 +4774,7 @@ GameObject:
   - component: {fileID: 1644423730}
   - component: {fileID: 1644423729}
   - component: {fileID: 1644423728}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4885,7 +4885,7 @@ GameObject:
   - component: {fileID: 1787794884}
   - component: {fileID: 1787794883}
   - component: {fileID: 1787794882}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5217,7 +5217,7 @@ GameObject:
   - component: {fileID: 1836797178}
   - component: {fileID: 1836797177}
   - component: {fileID: 1836797176}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5328,7 +5328,7 @@ GameObject:
   - component: {fileID: 1857334379}
   - component: {fileID: 1857334378}
   - component: {fileID: 1857334377}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5575,7 +5575,7 @@ GameObject:
   - component: {fileID: 1933039510}
   - component: {fileID: 1933039509}
   - component: {fileID: 1933039508}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5686,7 +5686,7 @@ GameObject:
   - component: {fileID: 1973793430}
   - component: {fileID: 1973793429}
   - component: {fileID: 1973793428}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5797,7 +5797,7 @@ GameObject:
   - component: {fileID: 1977528145}
   - component: {fileID: 1977528144}
   - component: {fileID: 1977528143}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (28)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5908,7 +5908,7 @@ GameObject:
   - component: {fileID: 2045778458}
   - component: {fileID: 2045778457}
   - component: {fileID: 2045778456}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6019,7 +6019,7 @@ GameObject:
   - component: {fileID: 2077029648}
   - component: {fileID: 2077029647}
   - component: {fileID: 2077029646}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6130,7 +6130,7 @@ GameObject:
   - component: {fileID: 2130310802}
   - component: {fileID: 2130310801}
   - component: {fileID: 2130310800}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6414,7 +6414,7 @@ GameObject:
   - component: {fileID: 8971991843267665596}
   - component: {fileID: 5605606142755984021}
   - component: {fileID: 8971991843267665597}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Roof Bounds Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6433,7 +6433,7 @@ GameObject:
   - component: {fileID: 1585377489426587511}
   - component: {fileID: 5050234359971719051}
   - component: {fileID: 8687008880282326960}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
