@@ -6,6 +6,8 @@ using TMPro;
 using UnityEngine.UI;
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using NUnit.Framework;
 
 
 public class Weapon : MonoBehaviourPun
@@ -14,15 +16,18 @@ public class Weapon : MonoBehaviourPun
     public float fireRate = 15f;
     public int damagePerShot = 25;
     public float hitscanDistance = 150f;
+    [Space]
+    public float spread = 0.05f;
+    public float spreadWhileScoped = 0f;
+    public int pelletsCount = 1;
     private float timeUntilAllowNextShot;
-
-
 
     [Space(10)]
     [Header("Animations SetUp")]
     public Animation anim;
     public AnimationClip reloadClip;
     public AnimationClip shootClip;
+    public AnimationClip startClip;
 
     [Space(10)]
     [Header("Camera References")]
@@ -47,9 +52,25 @@ public class Weapon : MonoBehaviourPun
     [Header("Hit and Kills Manager")]
     public PlayerHitAndKillsManager playerHitAndKillsManager;
 
+    [Header("Scoping Settings")]
+    public ScopeManager scopeManager;
+    public bool isScopedWeapon = false;
+    public SkinnedMeshRenderer[] meshRenderers;
+    
+
+    private bool isScoped = false;
+
+
     void Start()
     {
+
         UpdateAmmoUI();
+
+        SetScopeState(false);
+
+        anim.clip = startClip;
+        anim.Stop();
+
     }
     void Update()
     {
@@ -65,6 +86,20 @@ public class Weapon : MonoBehaviourPun
         if (Input.GetKeyDown(KeyCode.R) && currentAmmoinMag < magSize)
         {
             Reload();
+        }
+
+        SetScopeState(isScopedWeapon && Input.GetButton("Aim"));
+    }
+
+    private void SetScopeState(bool _isScoped)
+    {
+        scopeManager.SetScopeState(_isScoped);
+        
+        isScoped = _isScoped;
+
+        foreach (var _renderer in meshRenderers)
+        {
+            _renderer.enabled = !_isScoped;
         }
     }
 
@@ -82,7 +117,7 @@ public class Weapon : MonoBehaviourPun
         UpdateAmmoUI();
     }
 
-    private void UpdateAmmoUI()
+    public void UpdateAmmoUI()
     {
         ammoText.text = $"{currentAmmoinMag}/{magSize}";
     }
@@ -102,33 +137,46 @@ public class Weapon : MonoBehaviourPun
         shootPointEffect.transform.SetParent(shootPointeffectPrefab);
         Destroy(shootPointEffect, 0.3f);
 
-        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, hitscanDistance))
+        for (int i = 0; i < pelletsCount; i++)
         {
-            Quaternion hitRotation = Quaternion.LookRotation(hit.normal);
+            float _spreadToUse = isScoped ? spreadWhileScoped : spread;
 
+            Vector3 forwardDirection = cameraTransform.forward; 
 
-            if (hit.transform.gameObject.CompareTag("Player"))
+            Vector3 randomSpread = cameraTransform.right * UnityEngine.Random.Range(-_spreadToUse, +_spreadToUse) + 
+                                cameraTransform.up * UnityEngine.Random.Range(-_spreadToUse, _spreadToUse);
+
+            Vector3 finalDirection = forwardDirection + randomSpread;
+
+            finalDirection.Normalize();
+
+            Ray ray = new Ray(cameraTransform.position, finalDirection);
+            RaycastHit hit;
+
+            if (Physics.Raycast(ray, out hit, hitscanDistance))
             {
-                hit.transform.gameObject.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.AllBuffered, damagePerShot);
-                PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
+                Quaternion hitRotation = Quaternion.LookRotation(hit.normal);
 
-                if (hit.transform.GetComponent<PlayerHealth>().health <= 0)
+
+                if (hit.transform.gameObject.CompareTag("Player"))
                 {
-                    playerHitAndKillsManager.GetKill();
+                    hit.transform.gameObject.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.AllBuffered, damagePerShot);
+                    PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
+
+                    if (hit.transform.GetComponent<PlayerHealth>().health <= 0)
+                    {
+                        playerHitAndKillsManager.GetKill();
+                    }
+                    else
+                    {
+                        playerHitAndKillsManager.GetHit();
+                    }
                 }
                 else
                 {
-                    playerHitAndKillsManager.GetHit();
+                    PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);
                 }
             }
-            else
-            {
-                PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);
-            }
-
         }
     }
 }
