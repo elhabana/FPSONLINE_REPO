@@ -27,9 +27,7 @@ public class PlayerSetup : MonoBehaviourPun
         fpCamera.SetActive(photonView.IsMine);
         movement.enabled = photonView.IsMine;
 
-
         nameText.gameObject.SetActive(!photonView.IsMine);
-
         nameText.text = photonView.Owner.NickName;
     }
 

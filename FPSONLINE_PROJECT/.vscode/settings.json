@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "FPSONLINE_PROJECT.slnx"
+    "dotnet.defaultSolution": "FPSONLINE_PROJECT.slnx",
+    "workbench.colorCustomizations": {}
 }
