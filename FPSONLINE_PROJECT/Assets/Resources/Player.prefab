@@ -2160,10 +2160,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.29
-  m_Height: 1.48
+  m_Radius: 0.28207254
+  m_Height: 1.5475252
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: -0.007927418, y: 0.033762455, z: 0}
 --- !u!54 &7442872018820466358
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2207,7 +2207,7 @@ MonoBehaviour:
   sprintSpeed: 15
   maxVelocityChange: 12
   jumpForce: 12
-  extraGravity: 3.5
+  extraGravity: 5
 --- !u!114 &4958394016142581019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2689,7 +2689,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -1.099, z: 0.097}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7861019853517730029}
@@ -10815,7 +10815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 870a5ea6619dab74aaa29be0f9bb8c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireRate: 0.5
+  fireRate: 0.8
   damagePerShot: 50
   hitscanDistance: 1000
   spread: 0.001
