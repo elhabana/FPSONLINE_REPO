@@ -47,6 +47,7 @@ public class PlayerHealth : MonoBehaviourPun
 
             if (health <= 0)
             {
+                LocalPlayerKDManager.Instance.OnDied();
                 RoomManager.Instance.RespawnPlayer();
                 PhotonNetwork.Destroy(gameObject);
             }

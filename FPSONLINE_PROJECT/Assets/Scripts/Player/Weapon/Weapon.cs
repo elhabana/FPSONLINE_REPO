@@ -169,7 +169,7 @@ public class Weapon : MonoBehaviourPun
                     }
                     else
                     {
-                        playerHitAndKillsManager.GetHit();
+                        playerHitAndKillsManager.GetHit(damagePerShot);
                     }
                 }
                 else

@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
+using Photon.Pun.UtilityScripts;
 
 public class PlayerHitAndKillsManager : MonoBehaviour
 {
@@ -14,7 +16,7 @@ public class PlayerHitAndKillsManager : MonoBehaviour
     public AudioSource killMarkerAudioSource;
 
 
-    public void GetHit()
+    public void GetHit(int _damage)
     {
         hitMarkerAudioSource.pitch = Random.Range(0.85f, 1.75f);
         hitMarkerAudioSource.volume = 0.2f;
@@ -24,6 +26,8 @@ public class PlayerHitAndKillsManager : MonoBehaviour
         hitMarkerAnimation.Play();
         hitMarkerAudioSource.Stop();
         hitMarkerAudioSource.Play();
+
+        PhotonNetwork.LocalPlayer.AddScore(_damage);
 
     }
 
@@ -37,6 +41,9 @@ public class PlayerHitAndKillsManager : MonoBehaviour
         killMarkerAnimation.Play();
         killMarkerAudioSource.Stop();
         killMarkerAudioSource.Play();
+
+        PhotonNetwork.LocalPlayer.AddScore(100);
+        LocalPlayerKDManager.Instance.GetKill();
 
     }
 }
