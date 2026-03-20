@@ -10,6 +10,7 @@ public class PlayerSetup : MonoBehaviourPun
 
     public GameObject fpCamera;
     public Movement movement;
+    public GameObject tpPlayer;
 
     public MouseLook mouseLook;
     public Sway sway;
@@ -24,6 +25,8 @@ public class PlayerSetup : MonoBehaviourPun
 
     private void Start()
     {
+
+        tpPlayer.SetActive(!photonView.IsMine);
         fpCamera.SetActive(photonView.IsMine);
         movement.enabled = photonView.IsMine;
 

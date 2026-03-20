@@ -1,6 +1,7 @@
 using UnityEngine;
+using Photon.Pun;
 
-public class Movement : MonoBehaviour
+public class Movement : MonoBehaviourPun
 {
     [Header("Movement")]
     public float walkSpeed = 10f;
@@ -16,19 +17,29 @@ public class Movement : MonoBehaviour
     private bool isGrounded;
     private bool isSprinting;
 
+    private AnimationSyncer _animationSyncer;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        _animationSyncer = GetComponent<AnimationSyncer>();
     }
 
     void Update()
     {
         input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+
+        _animationSyncer.horizontal = input.x;
+        _animationSyncer.vertical = input.y;
+
         isSprinting = Input.GetKey(KeyCode.LeftShift);
         
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
+            photonView.RPC("RPC_PlayJump", RpcTarget.Others);
+
         }
         else
         {
