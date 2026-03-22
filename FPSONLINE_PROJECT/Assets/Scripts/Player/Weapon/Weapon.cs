@@ -12,6 +12,8 @@ using NUnit.Framework;
 
 public class Weapon : MonoBehaviourPun
 {
+    public static Weapon Instance;
+
     [Header("Weapon Stats")]
     public float fireRate = 15f;
     public int damagePerShot = 25;
@@ -60,6 +62,11 @@ public class Weapon : MonoBehaviourPun
 
     private bool isScoped = false;
 
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {

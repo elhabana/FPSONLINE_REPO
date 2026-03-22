@@ -44,9 +44,11 @@ public class WeaponSwitcher : MonoBehaviour
             if (selectedWeapon <= 0)
             {
                 selectedWeapon = transform.childCount - 1;
+                Weapon.Instance.UpdateAmmoUI();
             } else
             {
                 selectedWeapon -= 1;
+                Weapon.Instance.UpdateAmmoUI();
             }
         }
         

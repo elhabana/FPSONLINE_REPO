@@ -3335,7 +3335,7 @@ MonoBehaviour:
   sprintSpeed: 15
   maxVelocityChange: 12
   jumpForce: 12
-  extraGravity: 5
+  extraGravity: 3
 --- !u!114 &4958394016142581019
 MonoBehaviour:
   m_ObjectHideFlags: 0
