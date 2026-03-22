@@ -1,4 +1,3 @@
-using Photon.Chat.DemoChat.Utilities;
 using UnityEngine;
 
 public class TargetSetter : MonoBehaviour

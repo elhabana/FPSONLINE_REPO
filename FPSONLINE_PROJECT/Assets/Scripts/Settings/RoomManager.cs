@@ -12,7 +12,7 @@ public class RoomManager : MonoBehaviourPunCallbacks
     [Space(10)]
     public string roomCode = "Map1";
     public GameObject roomCamera;
-
+    public string roomNameToJoin = "Room Name";
     public GameObject chat;
 
 
@@ -23,44 +23,30 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public Transform[] spawnPoints;
     private string currentName;
 
+
     void Awake()
     {
             Instance = this;
     }
 
-    void Start()
-    {
-        // 0- Elegir un nombre de usuario.
-
-        // 2- Nos unimos a una sala (mira todas las salas disponibles)
-        
-        // 3- Nos unimos a una partida (si no hay ninguna, se crea una nueva)
-
-        // 4- Añadimos al jugador en la escena (cuando ya estamos dentro de la partida)
-    }
     
+
+    public override void OnConnectedToMaster()
+    {
+        base.OnConnectedToMaster();
+        PhotonNetwork.JoinRoom(roomNameToJoin);
+    }
 
     public void ChangeName(string _name)
     {
         currentName = _name;
     }
 
-    public void ConnectToServer()
+    
+    public void JoinRoomButtonPressed()
     {
         Debug.Log(currentName + " está conectado con el servidor de Photon...");
-        PhotonNetwork.ConnectUsingSettings();
-    }
-
-    public override void OnConnectedToMaster()
-    {
-        Debug.Log(currentName + " entró al servidor de Photon...");
-        PhotonNetwork.JoinLobby();
-    }
-    
-    public override void OnJoinedLobby()
-    {
-        Debug.Log(currentName + " entró al lobby...");
-        PhotonNetwork.JoinOrCreateRoom(roomCode, null, null);
+        PhotonNetwork.JoinOrCreateRoom(roomNameToJoin,null,null);
     }
 
     public override void OnJoinedRoom()
