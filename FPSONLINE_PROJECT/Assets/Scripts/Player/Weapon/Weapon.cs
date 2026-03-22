@@ -165,7 +165,7 @@ public class Weapon : MonoBehaviourPun
 
                     if (hit.transform.GetComponent<PlayerHealth>().health <= 0)
                     {
-                        playerHitAndKillsManager.GetKill();
+                        playerHitAndKillsManager.GetKill(hit.transform.GetComponent<PhotonView>().Owner.NickName);
                     }
                     else
                     {

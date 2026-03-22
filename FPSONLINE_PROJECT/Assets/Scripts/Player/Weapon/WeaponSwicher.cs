@@ -8,7 +8,7 @@ public class WeaponSwitcher : MonoBehaviour
 
     private float timeUntilAllowSelectNextWeapon;
 
-    private int previoslySelectedWeapon;
+    private int previoslySelectedWeapon = -1;
 
     void Update()
     {

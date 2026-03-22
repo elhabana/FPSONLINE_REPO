@@ -31,7 +31,7 @@ public class PlayerHitAndKillsManager : MonoBehaviour
 
     }
 
-    public void GetKill()
+    public void GetKill(string _victimName)
     {
         killMarkerAudioSource.pitch = Random.Range(0.85f, 1.75f);
         killMarkerAudioSource.volume = 0.2f;
@@ -45,8 +45,7 @@ public class PlayerHitAndKillsManager : MonoBehaviour
         PhotonNetwork.LocalPlayer.AddScore(100);
         LocalPlayerKDManager.Instance.GetKill();
 
+
+        KillfeedManager.Instance.photonView.RPC("RPC_GetKill", RpcTarget.All, PhotonNetwork.LocalPlayer.NickName, _victimName);
     }
 }
-
-        
-    
