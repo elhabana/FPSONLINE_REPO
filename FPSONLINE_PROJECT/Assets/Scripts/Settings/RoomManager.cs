@@ -85,16 +85,4 @@ public class RoomManager : MonoBehaviourPunCallbacks
         GameObject _player = PhotonNetwork.Instantiate(player.name, spawn.position, Quaternion.identity);
         
     }
-
-    public void WelcomeToLobby()
-    {
-        
-        if (photonView.IsMine)
-        {
-            roomCamera.SetActive(true);
-            PhotonNetwork.Destroy(gameObject);
-
-        }
-    }
-
 }

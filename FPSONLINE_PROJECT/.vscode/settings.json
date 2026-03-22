@@ -68,5 +68,6 @@
         "*.slnx": "*.csproj"
     },
     "dotnet.defaultSolution": "FPSONLINE_PROJECT.slnx",
-    "workbench.colorCustomizations": {}
+    "workbench.colorCustomizations": {},
+    "claudeCodeChat.permissions.yoloMode": false
 }

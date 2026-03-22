@@ -24,7 +24,7 @@ public class KillfeedManager : MonoBehaviourPun
     public void RPC_GetKill(string _killer, string _victim)
     {
         GameObject item = Instantiate(killfeedItemPrefab, killfeedItemParent);
-        item.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"<color=cyan>{_killer}</color> killed <color=red>{_victim}</color>";
+        item.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = $"<color=blue>{_killer}</color> killed <color=red>{_victim}</color>";
         StartCoroutine(DelayedEnableKillfeedItem(item.transform.GetChild(0).gameObject));
         Destroy(item, 2f);
     }

@@ -45,27 +45,30 @@ public class PlayerSetup : MonoBehaviourPun
         Application.Quit();
     }
 
-    public void BackToLobby()
-    {
-        
-        RoomManager.Instance.WelcomeToLobby();
-    }
-
-
     void Update()
     {
         if (photonView.IsMine)
         {
+            
+
             if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                estaActivo = !estaActivo;
-                AjustesMenu.SetActive(estaActivo);
-                mouseLook.enabled = !estaActivo; 
-                sway.enabled = !estaActivo;
-                weapon.enabled = !estaActivo;
-                Cursor.lockState = estaActivo ? CursorLockMode.None : CursorLockMode.Locked;
-                Cursor.visible = estaActivo;
-            }
+                {
+                    bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive);
+
+                    if (blockInput)
+                    {
+                        return;
+                    }
+
+                    estaActivo = !estaActivo;
+                    AjustesMenu.SetActive(estaActivo);
+                    mouseLook.enabled = !estaActivo; 
+                    sway.enabled = !estaActivo;
+                    weapon.enabled = !estaActivo;
+                    Cursor.lockState = estaActivo ? CursorLockMode.None : CursorLockMode.Locked;
+                    Cursor.visible = estaActivo;
+                }
+
         }
     }
 }

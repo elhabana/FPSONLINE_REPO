@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI;
 using WebSocketSharp;
 using Photon.Pun;
+using System.Collections.Generic;
 
 public class ChatManager : MonoBehaviourPun
 {
@@ -10,33 +11,112 @@ public class ChatManager : MonoBehaviourPun
     public TextMeshProUGUI chatText;
     public TMP_InputField inputField;
     public GameObject Chat;
+
     private bool isInputFieldToggled;
     public bool IsChatInputActive => isInputFieldToggled;
+
+    private Color normalColor = Color.white;
+    private Color activeColor = Color.cyan;
+    private float colorTransitionSpeed = 5f;
+
+    private Vector3 normalScale = Vector3.one;
+    private Vector3 activeScale = new Vector3(1.1f, 1.1f, 1f);
+    private float scaleTransitionSpeed = 5f;
+
+    private Color normalPlaceholderColor = new Color(0.5f, 0.5f, 0.5f, 0.5f); // Gris semi-transparente
+    private Color activePlaceholderColor = new Color(0, 1, 1, 0.3f); // Cian semi-transparente
+
+    private struct MessageData
+    {
+        public string playerName;
+        public string chatMessage;
+        public float timestamp;
+    }
+
+    private List<MessageData> messages = new List<MessageData>();
+    private float messageLifetime = 15f;
+    private float fadeDuration = 2f;
 
     void Awake()
     {
         Instance = this;
     }
 
+    private void SetChatInputActive(bool active)
+    {
+        isInputFieldToggled = active;
+
+        if (active)
+        {
+            inputField.Select();
+            inputField.ActivateInputField();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            if (MouseLook.instance != null)
+                MouseLook.instance.enabled = false;
+        }
+        else
+        {
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            if (MouseLook.instance != null)
+                MouseLook.instance.enabled = true;
+        }
+    }
+
     void Update()
     {
+        // Animación de color del input field
+        Color targetColor = isInputFieldToggled ? activeColor : normalColor;
+        inputField.image.color = Color.Lerp(inputField.image.color, targetColor, Time.deltaTime * colorTransitionSpeed);
+
+        // Animación de escala del input field
+        Vector3 targetScale = isInputFieldToggled ? activeScale : normalScale;
+        inputField.transform.localScale = Vector3.Lerp(inputField.transform.localScale, targetScale, Time.deltaTime * scaleTransitionSpeed);
+
+        // Animación del placeholder
+        Color targetPlaceholderColor = isInputFieldToggled ? activePlaceholderColor : normalPlaceholderColor;
+        if (inputField.placeholder != null)
+        {
+            TextMeshProUGUI placeholderText = inputField.placeholder.GetComponent<TextMeshProUGUI>();
+            if (placeholderText != null)
+            {
+                placeholderText.color = Color.Lerp(placeholderText.color, targetPlaceholderColor, Time.deltaTime * colorTransitionSpeed);
+            }
+        }
+
+        // Limpiar mensajes expirados
+        messages.RemoveAll(msg => Time.time - msg.timestamp > messageLifetime);
+
+        // Reconstruir el texto del chat con fade
+        List<string> activeMessages = new List<string>();
+        foreach (var msg in messages)
+        {
+            float timeElapsed = Time.time - msg.timestamp;
+            float alpha = 1f;
+            if (timeElapsed > messageLifetime - fadeDuration)
+            {
+                alpha = Mathf.Clamp01((messageLifetime - timeElapsed) / fadeDuration);
+            }
+            int alphaByte = (int)(alpha * 255);
+            string colorTag = $"<color=#FFFFFF{alphaByte:X2}>";
+
+            string fullMessage = $"{msg.playerName}: {msg.chatMessage}";
+            activeMessages.Add(colorTag + fullMessage + "</color>");
+        }
+        chatText.text = string.Join("\n", activeMessages);
 
         if (Input.GetKeyDown(KeyCode.T))
         {
-            if (!isInputFieldToggled)
-            {
-                isInputFieldToggled = true;
-                inputField.Select();
-                inputField.ActivateInputField();
-            }
+            SetChatInputActive(!isInputFieldToggled);
         }
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (isInputFieldToggled)
             {
-                isInputFieldToggled = false;
-                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+                SetChatInputActive(false);
             }
         }
 
@@ -46,8 +126,7 @@ public class ChatManager : MonoBehaviourPun
         {
             photonView.RPC("RPC_LocalPlayerSentChatMessage", RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.NickName, inputField.text);
             inputField.text = "";
-            isInputFieldToggled = false;
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+            SetChatInputActive(false);
         }
 
     }
@@ -56,9 +135,7 @@ public class ChatManager : MonoBehaviourPun
     [PunRPC]
     public void RPC_LocalPlayerSentChatMessage(string _playerName, string _chatMessage)
     {
-        string _messageToAdd = "<b>" + _playerName + ":<b> " + _chatMessage;
-
-        chatText.text = _messageToAdd + "\n" + chatText.text;
+        messages.Add(new MessageData { playerName = _playerName, chatMessage = _chatMessage, timestamp = Time.time });
     }
 
 }

@@ -59,7 +59,10 @@ public class PlayerHealth : MonoBehaviourPun
                 RoomManager.Instance.RespawnPlayer();
                 PhotonNetwork.Destroy(gameObject);
             }
-        }  
-    }
+        } 
 
+
+    }
 }
+
+
