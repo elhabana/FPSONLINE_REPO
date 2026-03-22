@@ -1,3 +1,4 @@
+using Photon.Chat.DemoChat.Utilities;
 using UnityEngine;
 
 public class TargetSetter : MonoBehaviour
@@ -7,5 +8,6 @@ public class TargetSetter : MonoBehaviour
     void Update()
     {
         target.position = transform.position;
+        target.rotation = transform.rotation;
     }
 }

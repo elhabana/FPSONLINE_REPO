@@ -1,12 +1,14 @@
+using Photon.Pun;
 using UnityEngine;
 
 public class WeaponSwitcher : MonoBehaviour
 {
     private int selectedWeapon;
+    public PhotonView tpWeaponManager;
 
     private float timeUntilAllowSelectNextWeapon;
 
-    public Weapon weapon;
+    private int previoslySelectedWeapon;
 
     void Update()
     {
@@ -59,6 +61,11 @@ public class WeaponSwitcher : MonoBehaviour
         {
             transform.GetChild(i).gameObject.SetActive(i == selectedWeapon);
         }
+
+        if (selectedWeapon != previoslySelectedWeapon) tpWeaponManager.RPC("RPC_SetTPWeapon", RpcTarget.AllBuffered, (byte)selectedWeapon);
+
+        previoslySelectedWeapon = selectedWeapon;
+
     }
 
 
