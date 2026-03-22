@@ -13,6 +13,8 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public string roomCode = "Map1";
     public GameObject roomCamera;
 
+    public GameObject chat;
+
 
     [Header("Player Settings")]
 
@@ -82,6 +84,17 @@ public class RoomManager : MonoBehaviourPunCallbacks
         Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
         GameObject _player = PhotonNetwork.Instantiate(player.name, spawn.position, Quaternion.identity);
         
+    }
+
+    public void WelcomeToLobby()
+    {
+        
+        if (photonView.IsMine)
+        {
+            roomCamera.SetActive(true);
+            PhotonNetwork.Destroy(gameObject);
+
+        }
     }
 
 }

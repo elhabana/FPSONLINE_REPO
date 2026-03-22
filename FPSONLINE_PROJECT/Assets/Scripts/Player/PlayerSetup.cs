@@ -7,6 +7,7 @@ using TMPro;
 
 public class PlayerSetup : MonoBehaviourPun
 {
+    public static PlayerSetup Instance;
 
     public GameObject fpCamera;
     public Movement movement;
@@ -22,9 +23,12 @@ public class PlayerSetup : MonoBehaviourPun
 
     public bool estaActivo = false;
 
+    public bool IsGameBlocked => estaActivo;
+
 
     private void Start()
     {
+        Instance = this;
 
         tpPlayer.SetActive(!photonView.IsMine);
         fpCamera.SetActive(photonView.IsMine);
@@ -41,6 +45,13 @@ public class PlayerSetup : MonoBehaviourPun
         Application.Quit();
     }
 
+    public void BackToLobby()
+    {
+        
+        RoomManager.Instance.WelcomeToLobby();
+    }
+
+
     void Update()
     {
         if (photonView.IsMine)
@@ -48,24 +59,12 @@ public class PlayerSetup : MonoBehaviourPun
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 estaActivo = !estaActivo;
-
                 AjustesMenu.SetActive(estaActivo);
-                
                 mouseLook.enabled = !estaActivo; 
                 sway.enabled = !estaActivo;
                 weapon.enabled = !estaActivo;
-
                 Cursor.lockState = estaActivo ? CursorLockMode.None : CursorLockMode.Locked;
                 Cursor.visible = estaActivo;
-
-                if (estaActivo)
-                {
-                    Time.timeScale = 0f; // Pausa el juego
-                }
-                else
-                {
-                    Time.timeScale = 1f; // Reanuda el juego
-                }
             }
         }
     }

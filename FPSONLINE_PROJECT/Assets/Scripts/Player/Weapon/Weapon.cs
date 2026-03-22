@@ -74,6 +74,13 @@ public class Weapon : MonoBehaviourPun
     }
     void Update()
     {
+        bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
+            || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
+
+        if (blockInput)
+        {
+            return;
+        }
 
         timeUntilAllowNextShot = Mathf.Max(0f, timeUntilAllowNextShot - Time.deltaTime);
 

@@ -27,6 +27,18 @@ public class Movement : MonoBehaviourPun
 
     void Update()
     {
+        bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
+            || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
+
+        if (blockInput)
+        {
+            input = Vector2.zero;
+            _animationSyncer.horizontal = 0f;
+            _animationSyncer.vertical = 0f;
+            isSprinting = false;
+            return;
+        }
+
         input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
 
         _animationSyncer.horizontal = input.x;

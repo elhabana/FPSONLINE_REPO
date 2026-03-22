@@ -14,6 +14,12 @@ public class Sway : MonoBehaviour
 
     private void Update()
     {
+
+        if (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
+        {
+            return;
+        }
+
         Vector2 input = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
 
         input.x = Mathf.Clamp(input.x * swayClamp, -swayClamp, swayClamp);

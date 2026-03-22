@@ -39,6 +39,14 @@ public class PlayerHealth : MonoBehaviourPun
     [PunRPC]
     public void RPC_TakeDamage(int _damage)
     {
+        bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
+            || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
+
+        if (blockInput)
+        {
+            return;
+        }
+
         health = Mathf.Max(0, health - _damage);
 
         if (photonView.IsMine)
@@ -51,7 +59,6 @@ public class PlayerHealth : MonoBehaviourPun
                 RoomManager.Instance.RespawnPlayer();
                 PhotonNetwork.Destroy(gameObject);
             }
-
         }  
     }
 
