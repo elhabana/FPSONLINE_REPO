@@ -39,6 +39,12 @@ public class PlayerHealth : MonoBehaviourPun
     [PunRPC]
     public void RPC_TakeDamage(int _damage)
     {
+        // Evita que la lógica de muerte se ejecute varias veces si el jugador ya está muerto.
+        if (health <= 0)
+        {
+            return;
+        }
+
         bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
             || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
 
@@ -55,6 +61,7 @@ public class PlayerHealth : MonoBehaviourPun
 
             if (health <= 0)
             {
+
                 LocalPlayerKDManager.Instance.OnDied();
                 RoomManager.Instance.RespawnPlayer();
                 PhotonNetwork.Destroy(gameObject);
