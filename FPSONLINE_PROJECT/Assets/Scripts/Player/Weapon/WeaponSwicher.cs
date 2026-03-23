@@ -30,7 +30,8 @@ public class WeaponSwitcher : MonoBehaviour
             if (selectedWeapon >= transform.childCount - 1)
             {
                 selectedWeapon = 0;
-            } else
+            }
+            else
             {
                 selectedWeapon += 1;
             }
@@ -44,11 +45,9 @@ public class WeaponSwitcher : MonoBehaviour
             if (selectedWeapon <= 0)
             {
                 selectedWeapon = transform.childCount - 1;
-                Weapon.Instance.UpdateAmmoUI();
             } else
             {
                 selectedWeapon -= 1;
-                Weapon.Instance.UpdateAmmoUI();
             }
         }
         
@@ -57,7 +56,8 @@ public class WeaponSwitcher : MonoBehaviour
 
     void SelectedWeapon()
     {
-        selectedWeapon = Mathf.Clamp(selectedWeapon,0,transform.childCount - 1);
+
+        selectedWeapon = Mathf.Clamp(selectedWeapon, 0, transform.childCount - 1);
 
         for (int i = 0; i < transform.childCount; ++i)
         {
@@ -67,6 +67,7 @@ public class WeaponSwitcher : MonoBehaviour
         if (selectedWeapon != previoslySelectedWeapon) tpWeaponManager.RPC("RPC_SetTPWeapon", RpcTarget.AllBuffered, (byte)selectedWeapon);
 
         previoslySelectedWeapon = selectedWeapon;
+
 
     }
 
