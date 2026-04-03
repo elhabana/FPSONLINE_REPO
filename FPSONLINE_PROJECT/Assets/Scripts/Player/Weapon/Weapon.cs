@@ -6,15 +6,8 @@ public class Weapon : MonoBehaviourPun
 {
     public static Weapon Instance;
 
-    [Header("Weapon Stats")]
-    public float fireRate = 15f;
-    public int damagePerShot = 25;
-    public float hitscanDistance = 150f;
-    [Space]
-    public float spread = 0.05f;
-    public float spreadWhileScoped = 0f;
-    public int pelletsCount = 1;
-    private float timeUntilAllowNextShot;
+    [Header("Weapon Data")]
+    public WeaponData weaponData;
 
     [Space(10)]
     [Header("Animations SetUp")]
@@ -38,8 +31,7 @@ public class Weapon : MonoBehaviourPun
 
     [Space(10)]
     [Header("Ammo Setup")]
-    public int magSize = 30;
-    public int currentAmmoinMag = 30;
+    public int currentAmmoinMag;
     public TextMeshProUGUI ammoText;
 
     [Space(10)]
@@ -51,7 +43,23 @@ public class Weapon : MonoBehaviourPun
     public bool isScopedWeapon = false;
     public SkinnedMeshRenderer[] meshRenderers;
 
-    private bool isScoped = false;
+    private float timeUntilAllowNextShot;
+    private bool isScoped;
+    private bool hasValidWeaponData;
+
+    private float FireRate => weaponData.fireRate;
+    private int DamagePerShot => weaponData.damagePerShot;
+    private float HitscanDistance => weaponData.hitscanDistance;
+    private float Spread => weaponData.spread;
+    private float SpreadWhileScoped => weaponData.spreadWhileScoped;
+    private int PelletsCount => weaponData.pelletsCount;
+    private int MagSize => weaponData.magSize;
+    private float VerticalRecoil => weaponData.verticalRecoil;
+    private float HorizontalRecoil => weaponData.horizontalRecoil;
+    private float RecoilRandomness => weaponData.recoilRandomness;
+    private float ScopedRecoilMultiplier => weaponData.scopedRecoilMultiplier;
+    private Vector3 RecoilPositionKick => weaponData.recoilPositionKick;
+    private Vector3 RecoilRotationKick => weaponData.recoilRotationKick;
 
     void Awake()
     {
@@ -63,6 +71,14 @@ public class Weapon : MonoBehaviourPun
 
     void Start()
     {
+        hasValidWeaponData = ValidateWeaponData();
+        if (!hasValidWeaponData)
+        {
+            enabled = false;
+            return;
+        }
+
+        currentAmmoinMag = MagSize;
         UpdateAmmoUI();
         SetScopeState(false);
 
@@ -70,9 +86,22 @@ public class Weapon : MonoBehaviourPun
         anim.Stop();
     }
 
+    void OnEnable()
+    {
+        if (!hasValidWeaponData)
+        {
+            hasValidWeaponData = ValidateWeaponData();
+        }
+
+        if (hasValidWeaponData)
+        {
+            UpdateAmmoUI();
+        }
+    }
+
     void Update()
     {
-        if (!photonView.IsMine)
+        if (!photonView.IsMine || !hasValidWeaponData)
         {
             return;
         }
@@ -90,15 +119,26 @@ public class Weapon : MonoBehaviourPun
         if (Input.GetButton("Fire1") && timeUntilAllowNextShot <= 0f && currentAmmoinMag > 0 && !IsPlayingReloadAnimation())
         {
             HitscanShoot();
-            timeUntilAllowNextShot = 1f / fireRate;
+            timeUntilAllowNextShot = 1f / FireRate;
         }
 
-        if (Input.GetKeyDown(KeyCode.R) && currentAmmoinMag < magSize)
+        if (Input.GetKeyDown(KeyCode.R) && currentAmmoinMag < MagSize)
         {
             Reload();
         }
 
         SetScopeState(isScopedWeapon && Input.GetButton("Aim"));
+    }
+
+    private bool ValidateWeaponData()
+    {
+        if (weaponData != null)
+        {
+            return true;
+        }
+
+        Debug.LogError($"WeaponData missing on weapon '{name}'. Assign a WeaponData asset in the inspector.", this);
+        return false;
     }
 
     private void SetScopeState(bool scoped)
@@ -122,13 +162,18 @@ public class Weapon : MonoBehaviourPun
         anim.clip = reloadClip;
         anim.Stop();
         anim.Play();
-        currentAmmoinMag = magSize;
+        currentAmmoinMag = MagSize;
         UpdateAmmoUI();
     }
 
     public void UpdateAmmoUI()
     {
-        ammoText.text = $"{currentAmmoinMag}/{magSize}";
+        if (ammoText == null || !hasValidWeaponData)
+        {
+            return;
+        }
+
+        ammoText.text = $"{currentAmmoinMag}/{MagSize}";
     }
 
     void HitscanShoot()
@@ -138,6 +183,7 @@ public class Weapon : MonoBehaviourPun
         anim.Play();
         currentAmmoinMag--;
         UpdateAmmoUI();
+        ApplyLocalRecoil();
 
         photonPlayerSoundsManager.photonView.RPC("RPC_PlayShootSound", RpcTarget.All, shootSoundIndex);
 
@@ -145,16 +191,16 @@ public class Weapon : MonoBehaviourPun
         shootPointEffect.transform.SetParent(shootPointeffectPrefab);
         Destroy(shootPointEffect, 0.3f);
 
-        for (int i = 0; i < pelletsCount; i++)
+        for (int i = 0; i < PelletsCount; i++)
         {
-            float spreadToUse = isScoped ? spreadWhileScoped : spread;
+            float spreadToUse = isScoped ? SpreadWhileScoped : Spread;
             Vector3 randomSpread = cameraTransform.right * Random.Range(-spreadToUse, spreadToUse)
                 + cameraTransform.up * Random.Range(-spreadToUse, spreadToUse);
 
             Vector3 finalDirection = (cameraTransform.forward + randomSpread).normalized;
             Ray ray = new Ray(cameraTransform.position, finalDirection);
 
-            if (!Physics.Raycast(ray, out RaycastHit hit, hitscanDistance))
+            if (!Physics.Raycast(ray, out RaycastHit hit, HitscanDistance))
             {
                 continue;
             }
@@ -171,14 +217,31 @@ public class Weapon : MonoBehaviourPun
                     continue;
                 }
 
-                hitPhotonView.RPC("RPC_TakeDamage", hitPhotonView.Owner, damagePerShot, PhotonNetwork.LocalPlayer.ActorNumber);
+                hitPhotonView.RPC("RPC_TakeDamage", hitPhotonView.Owner, DamagePerShot, PhotonNetwork.LocalPlayer.ActorNumber);
                 PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
-                playerHitAndKillsManager.GetHit(damagePerShot);
+                playerHitAndKillsManager.GetHit(DamagePerShot);
             }
             else
             {
                 PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);
             }
+        }
+    }
+
+    private void ApplyLocalRecoil()
+    {
+        float recoilMultiplier = isScoped ? ScopedRecoilMultiplier : 1f;
+        float randomPitch = VerticalRecoil + Random.Range(0f, RecoilRandomness);
+        float randomYaw = Random.Range(-HorizontalRecoil, HorizontalRecoil) + Random.Range(-RecoilRandomness, RecoilRandomness);
+
+        if (MouseLook.instance != null)
+        {
+            MouseLook.instance.ApplyRecoil(randomPitch * recoilMultiplier, randomYaw * recoilMultiplier);
+        }
+
+        if (PlayerSetup.Instance != null && PlayerSetup.Instance.sway != null)
+        {
+            PlayerSetup.Instance.sway.ApplyRecoil(RecoilPositionKick * recoilMultiplier, RecoilRotationKick * recoilMultiplier);
         }
     }
 }

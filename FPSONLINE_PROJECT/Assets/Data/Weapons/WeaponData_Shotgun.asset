@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46fe6257a34744ab8fd3bd63d5ee4d11, type: 3}
+  m_Name: WeaponData_Shotgun
+  m_EditorClassIdentifier: 
+  fireRate: 1
+  damagePerShot: 15
+  hitscanDistance: 50
+  spread: 0.15
+  spreadWhileScoped: 0
+  pelletsCount: 8
+  magSize: 2
+  verticalRecoil: 1.1
+  horizontalRecoil: 0.22
+  recoilRandomness: 0.12
+  scopedRecoilMultiplier: 0.85
+  recoilPositionKick: {x: 0, y: 0, z: -0.09}
+  recoilRotationKick: {x: -5.5, y: 1.2, z: 0.25}

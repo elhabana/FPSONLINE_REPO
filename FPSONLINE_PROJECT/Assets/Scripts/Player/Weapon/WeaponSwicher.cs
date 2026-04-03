@@ -65,6 +65,12 @@ public class WeaponSwitcher : MonoBehaviour
             transform.GetChild(i).gameObject.SetActive(i == selectedWeapon);
         }
 
+        Weapon currentWeapon = transform.GetChild(selectedWeapon).GetComponent<Weapon>();
+        if (currentWeapon != null)
+        {
+            currentWeapon.UpdateAmmoUI();
+        }
+
         if (selectedWeapon != previoslySelectedWeapon)
         {
             tpWeaponManager.RPC("RPC_SetTPWeapon", RpcTarget.All, (byte)selectedWeapon);

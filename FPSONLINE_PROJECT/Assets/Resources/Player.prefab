@@ -3394,6 +3394,7 @@ MonoBehaviour:
   mouseLook: {fileID: 8038838131008044855}
   sway: {fileID: 8043981597397264717}
   weapon: {fileID: 9049707014243814457}
+  weaponSwitcher: {fileID: 0}
   nameText: {fileID: 5475513210336839763}
   AjustesMenu: {fileID: 1997309007986864336}
   estaActivo: 0
@@ -7769,6 +7770,7 @@ MonoBehaviour:
   lockCursor: 1
   smoothing: {x: 1, y: 1}
   characterBody: {fileID: 1745377562278989244}
+  recoilReturnSpeed: 16
   scoped: 0
 --- !u!114 &2955216041987669051
 MonoBehaviour:
@@ -13654,6 +13656,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   swayClamp: 0.2
   smoothing: 0.5
+  recoilPositionReturnSpeed: 12
+  recoilRotationReturnSpeed: 14
 --- !u!1 &8523110219885008767
 GameObject:
   m_ObjectHideFlags: 0
@@ -15849,12 +15853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 870a5ea6619dab74aaa29be0f9bb8c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireRate: 0.8
-  damagePerShot: 50
-  hitscanDistance: 1000
-  spread: 0.001
-  spreadWhileScoped: 0
-  pelletsCount: 1
+  weaponData: {fileID: 11400000, guid: f04d8518a7c84a8b92d66ffb75a5d625, type: 2}
   anim: {fileID: 2912999321555609888}
   reloadClip: {fileID: 7400000, guid: 93fea5bedffe66c4db57d3d36634699a, type: 2}
   shootClip: {fileID: 7400000, guid: 925a8d8dce8974d41a133630cb606745, type: 2}
@@ -15866,7 +15865,6 @@ MonoBehaviour:
   shootPointLightPrefab: {fileID: 1617523284436168058, guid: 9395da3ce24d61744b058f455fdf1844, type: 3}
   photonPlayerSoundsManager: {fileID: 1233693505885024768}
   shootSoundIndex: 3
-  magSize: 8
   currentAmmoinMag: 8
   ammoText: {fileID: 7586046290860099361}
   playerHitAndKillsManager: {fileID: 9169362264501766890}
@@ -16646,12 +16644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 870a5ea6619dab74aaa29be0f9bb8c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireRate: 1
-  damagePerShot: 15
-  hitscanDistance: 50
-  spread: 0.15
-  spreadWhileScoped: 0
-  pelletsCount: 8
+  weaponData: {fileID: 11400000, guid: 7be7333b9a744c31a0eca7da6e5d4e0e, type: 2}
   anim: {fileID: 1439368830483969666}
   reloadClip: {fileID: 7400000, guid: e5ed6e7bceed3d64f9be41fafeb0562e, type: 2}
   shootClip: {fileID: 7400000, guid: 393380c1458ff8647ad51ec92bcef7b0, type: 2}
@@ -16663,7 +16656,6 @@ MonoBehaviour:
   shootPointLightPrefab: {fileID: 1617523284436168058, guid: 9395da3ce24d61744b058f455fdf1844, type: 3}
   photonPlayerSoundsManager: {fileID: 1233693505885024768}
   shootSoundIndex: 1
-  magSize: 2
   currentAmmoinMag: 2
   ammoText: {fileID: 7586046290860099361}
   playerHitAndKillsManager: {fileID: 9169362264501766890}
@@ -17713,12 +17705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 870a5ea6619dab74aaa29be0f9bb8c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fireRate: 10
-  damagePerShot: 25
-  hitscanDistance: 150
-  spread: 0.02
-  spreadWhileScoped: 0
-  pelletsCount: 1
+  weaponData: {fileID: 11400000, guid: 16e3291fce524f0b9584b8f06faafcef, type: 2}
   anim: {fileID: 4535622176522273553}
   reloadClip: {fileID: 7400000, guid: 381a636eed01f084cbcaef2ef122f034, type: 2}
   shootClip: {fileID: 7400000, guid: bfc2d52ebbc1a5f428fc761e218bcb02, type: 2}
@@ -17730,7 +17717,6 @@ MonoBehaviour:
   shootPointLightPrefab: {fileID: 1617523284436168058, guid: 9395da3ce24d61744b058f455fdf1844, type: 3}
   photonPlayerSoundsManager: {fileID: 1233693505885024768}
   shootSoundIndex: 0
-  magSize: 30
   currentAmmoinMag: 30
   ammoText: {fileID: 7586046290860099361}
   playerHitAndKillsManager: {fileID: 9169362264501766890}
