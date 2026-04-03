@@ -5,12 +5,16 @@ public class Sway : MonoBehaviour
     public float swayClamp = 0.09f;
     public float smoothing = 3f;
     public float recoilPositionReturnSpeed = 12f;
+    public float recoilPositionFollowSpeed = 18f;
     public float recoilRotationReturnSpeed = 14f;
 
     private Vector3 origin;
     private Quaternion originRotation;
-    private Vector3 recoilPositionOffset;
+
+    private Vector3 recoilPositionTarget;
+    private Vector3 recoilPositionCurrent;
     private Vector3 recoilRotationOffset;
+    private bool isRecoilHeld;
 
     private void Start()
     {
@@ -18,10 +22,25 @@ public class Sway : MonoBehaviour
         originRotation = transform.localRotation;
     }
 
+    public void SetRecoilHeld(bool isHeld)
+    {
+        isRecoilHeld = isHeld;
+    }
+
     public void ApplyRecoil(Vector3 positionKick, Vector3 rotationKick)
     {
-        recoilPositionOffset += positionKick;
+        recoilPositionTarget += positionKick;
         recoilRotationOffset += rotationKick;
+    }
+
+    private void OnDisable()
+    {
+        isRecoilHeld = false;
+        recoilPositionTarget = Vector3.zero;
+        recoilPositionCurrent = Vector3.zero;
+        recoilRotationOffset = Vector3.zero;
+        transform.localPosition = origin;
+        transform.localRotation = originRotation;
     }
 
     private void Update()
@@ -35,16 +54,36 @@ public class Sway : MonoBehaviour
         input.x = Mathf.Clamp(input.x * swayClamp, -swayClamp, swayClamp);
         input.y = Mathf.Clamp(input.y * swayClamp, -swayClamp, swayClamp);
 
-        Vector3 targetPosition = new Vector3(-input.x, -input.y, 0f);
-        Vector3 finalPosition = targetPosition + origin + recoilPositionOffset;
+        Vector3 swayOffset = new Vector3(-input.x, -input.y, 0f);
 
-        transform.localPosition = Vector3.Lerp(transform.localPosition, finalPosition, Time.deltaTime * smoothing);
+        if (!isRecoilHeld)
+        {
+            recoilPositionTarget = Vector3.Lerp(
+                recoilPositionTarget,
+                Vector3.zero,
+                Time.deltaTime * recoilPositionReturnSpeed);
+        }
+
+        recoilPositionCurrent = Vector3.Lerp(
+            recoilPositionCurrent,
+            recoilPositionTarget,
+            Time.deltaTime * recoilPositionFollowSpeed);
+
+        Vector3 finalPosition = origin + swayOffset + recoilPositionCurrent;
+
+        transform.localPosition = Vector3.Lerp(
+            transform.localPosition,
+            finalPosition,
+            Time.deltaTime * smoothing);
+
         transform.localRotation = Quaternion.Slerp(
             transform.localRotation,
             originRotation * Quaternion.Euler(recoilRotationOffset),
             Time.deltaTime * recoilRotationReturnSpeed);
 
-        recoilPositionOffset = Vector3.Lerp(recoilPositionOffset, Vector3.zero, Time.deltaTime * recoilPositionReturnSpeed);
-        recoilRotationOffset = Vector3.Lerp(recoilRotationOffset, Vector3.zero, Time.deltaTime * recoilRotationReturnSpeed);
+        recoilRotationOffset = Vector3.Lerp(
+            recoilRotationOffset,
+            Vector3.zero,
+            Time.deltaTime * recoilRotationReturnSpeed);
     }
 }

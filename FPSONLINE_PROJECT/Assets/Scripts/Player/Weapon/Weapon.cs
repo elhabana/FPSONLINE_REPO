@@ -60,6 +60,7 @@ public class Weapon : MonoBehaviourPun
     private float ScopedRecoilMultiplier => weaponData.scopedRecoilMultiplier;
     private Vector3 RecoilPositionKick => weaponData.recoilPositionKick;
     private Vector3 RecoilRotationKick => weaponData.recoilRotationKick;
+    private bool HoldRecoilWhileFiring => weaponData.holdRecoilWhileFiring;
 
     void Awake()
     {
@@ -97,6 +98,19 @@ public class Weapon : MonoBehaviourPun
         {
             UpdateAmmoUI();
         }
+
+        if (PlayerSetup.Instance != null && PlayerSetup.Instance.sway != null)
+        {
+            PlayerSetup.Instance.sway.SetRecoilHeld(false);
+        }
+    }
+
+    void OnDisable()
+    {
+        if (PlayerSetup.Instance != null && PlayerSetup.Instance.sway != null)
+        {
+            PlayerSetup.Instance.sway.SetRecoilHeld(false);
+        }
     }
 
     void Update()
@@ -108,6 +122,8 @@ public class Weapon : MonoBehaviourPun
 
         bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
             || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
+
+        UpdateRecoilHoldState(blockInput);
 
         if (blockInput)
         {
@@ -128,6 +144,22 @@ public class Weapon : MonoBehaviourPun
         }
 
         SetScopeState(isScopedWeapon && Input.GetButton("Aim"));
+    }
+
+    private void UpdateRecoilHoldState(bool blockInput)
+    {
+        if (PlayerSetup.Instance == null || PlayerSetup.Instance.sway == null || !hasValidWeaponData)
+        {
+            return;
+        }
+
+        bool shouldHoldRecoil = !blockInput
+            && HoldRecoilWhileFiring
+            && Input.GetButton("Fire1")
+            && currentAmmoinMag > 0
+            && !IsPlayingReloadAnimation();
+
+        PlayerSetup.Instance.sway.SetRecoilHeld(shouldHoldRecoil);
     }
 
     private bool ValidateWeaponData()

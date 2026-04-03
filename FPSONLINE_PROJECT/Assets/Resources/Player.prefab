@@ -7770,6 +7770,8 @@ MonoBehaviour:
   lockCursor: 1
   smoothing: {x: 1, y: 1}
   characterBody: {fileID: 1745377562278989244}
+  recoilReturnSpeed: 16
+  recoilFollowSpeed: 20
   scoped: 0
 --- !u!114 &2955216041987669051
 MonoBehaviour:
@@ -13656,6 +13658,7 @@ MonoBehaviour:
   swayClamp: 0.2
   smoothing: 0.5
   recoilPositionReturnSpeed: 12
+  recoilPositionFollowSpeed: 18
   recoilRotationReturnSpeed: 14
 --- !u!1 &8523110219885008767
 GameObject:

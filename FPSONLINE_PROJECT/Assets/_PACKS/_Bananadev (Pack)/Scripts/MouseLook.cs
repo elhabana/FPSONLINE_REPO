@@ -17,6 +17,7 @@ public class MouseLook : MonoBehaviour
 
     [Header("Recoil")]
     public float recoilReturnSpeed = 16f;
+    public float recoilFollowSpeed = 20f;
 
     private Vector2 targetDirection;
     private Vector2 targetCharacterDirection;
@@ -24,7 +25,9 @@ public class MouseLook : MonoBehaviour
     private Vector2 mouseAbsolute;
     private Vector2 smoothMouse;
     private Vector2 mouseDelta;
-    private Vector2 recoilOffset;
+
+    private Vector2 recoilTarget;
+    private Vector2 recoilCurrent;
 
     [HideInInspector]
     public bool scoped;
@@ -53,7 +56,7 @@ public class MouseLook : MonoBehaviour
 
     public void ApplyRecoil(float pitch, float yaw)
     {
-        recoilOffset += new Vector2(yaw, pitch);
+        recoilTarget += new Vector2(yaw, pitch);
     }
 
     void Update()
@@ -73,7 +76,6 @@ public class MouseLook : MonoBehaviour
         smoothMouse.y = Mathf.Lerp(smoothMouse.y, mouseDelta.y, 1f / smoothing.y);
 
         mouseAbsolute += smoothMouse;
-        mouseAbsolute += recoilOffset;
 
         if (clampInDegrees.x < 360)
         {
@@ -85,18 +87,21 @@ public class MouseLook : MonoBehaviour
             mouseAbsolute.y = Mathf.Clamp(mouseAbsolute.y, -clampInDegrees.y * 0.5f, clampInDegrees.y * 0.5f);
         }
 
-        recoilOffset = Vector2.Lerp(recoilOffset, Vector2.zero, Time.deltaTime * recoilReturnSpeed);
+        recoilTarget = Vector2.Lerp(recoilTarget, Vector2.zero, Time.deltaTime * recoilReturnSpeed);
+        recoilCurrent = Vector2.Lerp(recoilCurrent, recoilTarget, Time.deltaTime * recoilFollowSpeed);
 
-        transform.localRotation = Quaternion.AngleAxis(-mouseAbsolute.y, targetOrientation * Vector3.right) * targetOrientation;
+        Vector2 finalLook = mouseAbsolute + recoilCurrent;
+
+        transform.localRotation = Quaternion.AngleAxis(-finalLook.y, targetOrientation * Vector3.right) * targetOrientation;
 
         if (characterBody)
         {
-            var yRotation = Quaternion.AngleAxis(mouseAbsolute.x, Vector3.up);
+            var yRotation = Quaternion.AngleAxis(finalLook.x, Vector3.up);
             characterBody.transform.localRotation = yRotation * targetCharacterOrientation;
         }
         else
         {
-            var yRotation = Quaternion.AngleAxis(mouseAbsolute.x, transform.InverseTransformDirection(Vector3.up));
+            var yRotation = Quaternion.AngleAxis(finalLook.x, transform.InverseTransformDirection(Vector3.up));
             transform.localRotation *= yRotation;
         }
     }

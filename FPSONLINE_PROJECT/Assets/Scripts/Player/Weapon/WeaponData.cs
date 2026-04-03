@@ -13,6 +13,7 @@ public class WeaponData : ScriptableObject
     public int magSize = 30;
 
     [Header("Recoil")]
+    public bool holdRecoilWhileFiring = false;
     public float verticalRecoil = 0.65f;
     public float horizontalRecoil = 0.2f;
     public float recoilRandomness = 0.15f;
