@@ -59,6 +59,12 @@ public class MouseLook : MonoBehaviour
         recoilTarget += new Vector2(yaw, pitch);
     }
 
+    public void ConfigureRecoil(float returnSpeed, float followSpeed)
+    {
+        recoilReturnSpeed = Mathf.Max(0.01f, returnSpeed);
+        recoilFollowSpeed = Mathf.Max(0.01f, followSpeed);
+    }
+
     void Update()
     {
         if (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)

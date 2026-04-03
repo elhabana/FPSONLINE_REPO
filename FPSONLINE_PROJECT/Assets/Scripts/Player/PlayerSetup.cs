@@ -56,6 +56,7 @@ public class PlayerSetup : MonoBehaviourPun
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            ChatManager.Instance?.SetChatVisible(true);
         }
     }
 

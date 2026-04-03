@@ -18,6 +18,10 @@ public class WeaponData : ScriptableObject
     public float horizontalRecoil = 0.2f;
     public float recoilRandomness = 0.15f;
     public float scopedRecoilMultiplier = 0.65f;
+    public float cameraRecoilReturnSpeed = 12f;
+    public float cameraRecoilFollowSpeed = 18f;
+    public float visualRecoilReturnSpeed = 10f;
+    public float visualRecoilFollowSpeed = 20f;
     public Vector3 recoilPositionKick = new Vector3(0f, 0f, -0.08f);
     public Vector3 recoilRotationKick = new Vector3(-4f, 1.5f, 0.5f);
 }

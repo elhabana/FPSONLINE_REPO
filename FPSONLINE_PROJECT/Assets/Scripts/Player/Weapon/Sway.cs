@@ -27,6 +27,12 @@ public class Sway : MonoBehaviour
         isRecoilHeld = isHeld;
     }
 
+    public void ConfigureRecoil(float positionReturnSpeed, float positionFollowSpeed)
+    {
+        recoilPositionReturnSpeed = Mathf.Max(0.01f, positionReturnSpeed);
+        recoilPositionFollowSpeed = Mathf.Max(0.01f, positionFollowSpeed);
+    }
+
     public void ApplyRecoil(Vector3 positionKick, Vector3 rotationKick)
     {
         recoilPositionTarget += positionKick;

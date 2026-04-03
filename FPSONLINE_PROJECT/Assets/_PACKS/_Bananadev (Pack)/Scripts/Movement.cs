@@ -12,17 +12,27 @@ public class Movement : MonoBehaviourPun
     public float jumpForce = 12f;
     public float extraGravity = 3f;
 
+    [Header("Fall Damage")]
+    public float fallDamageMinImpactSpeed = 14f;
+    public float fallDamageMaxImpactSpeed = 28f;
+    public int fallDamageAtMaxImpact = 100;
+
     private Vector2 input;
     private Rigidbody rb;
     private bool isGrounded;
     private bool isSprinting;
+    private bool wasGroundedLastFrame = true;
+    private float lowestAirborneVelocityY;
 
     private AnimationSyncer animationSyncer;
+    private PlayerHealth playerHealth;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         animationSyncer = GetComponent<AnimationSyncer>();
+        playerHealth = GetComponent<PlayerHealth>();
+        lowestAirborneVelocityY = 0f;
     }
 
     void Update()
@@ -69,8 +79,58 @@ public class Movement : MonoBehaviourPun
             return;
         }
 
+        TrackFallDamage();
         rb.AddForce(CalculateMovement(), ForceMode.VelocityChange);
         isGrounded = false;
+    }
+
+    private void TrackFallDamage()
+    {
+        if (isGrounded)
+        {
+            if (!wasGroundedLastFrame)
+            {
+                TryApplyFallDamage();
+            }
+
+            lowestAirborneVelocityY = 0f;
+        }
+        else
+        {
+            if (wasGroundedLastFrame)
+            {
+                lowestAirborneVelocityY = rb.linearVelocity.y;
+            }
+            else
+            {
+                lowestAirborneVelocityY = Mathf.Min(lowestAirborneVelocityY, rb.linearVelocity.y);
+            }
+        }
+
+        wasGroundedLastFrame = isGrounded;
+    }
+
+    private void TryApplyFallDamage()
+    {
+        if (playerHealth == null || playerHealth.health <= 0)
+        {
+            return;
+        }
+
+        float impactSpeed = -lowestAirborneVelocityY;
+        if (impactSpeed < fallDamageMinImpactSpeed)
+        {
+            return;
+        }
+
+        float damageT = Mathf.InverseLerp(fallDamageMinImpactSpeed, fallDamageMaxImpactSpeed, impactSpeed);
+        int fallDamage = Mathf.RoundToInt(damageT * fallDamageAtMaxImpact);
+        if (fallDamage <= 0)
+        {
+            return;
+        }
+
+        playerHealth.TakeEnvironmentalDamage(fallDamage);
     }
 
     Vector3 CalculateMovement()

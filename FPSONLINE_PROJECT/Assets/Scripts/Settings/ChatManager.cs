@@ -38,10 +38,35 @@ public class ChatManager : MonoBehaviourPun
     void Awake()
     {
         Instance = this;
+
+        if (Chat != null)
+        {
+            Chat.SetActive(false);
+        }
+    }
+
+    public void SetChatVisible(bool isVisible)
+    {
+        if (Chat == null)
+        {
+            return;
+        }
+
+        if (!isVisible && isInputFieldToggled)
+        {
+            SetChatInputActive(false);
+        }
+
+        Chat.SetActive(isVisible);
     }
 
     private void SetChatInputActive(bool active)
     {
+        if (Chat == null || !Chat.activeSelf)
+        {
+            active = false;
+        }
+
         isInputFieldToggled = active;
 
         if (active)
@@ -71,6 +96,18 @@ public class ChatManager : MonoBehaviourPun
 
     void Update()
     {
+        bool isChatVisible = Chat != null && Chat.activeSelf;
+
+        if (!isChatVisible)
+        {
+            if (isInputFieldToggled)
+            {
+                SetChatInputActive(false);
+            }
+
+            return;
+        }
+
         Color targetColor = isInputFieldToggled ? activeColor : normalColor;
         inputField.image.color = Color.Lerp(inputField.image.color, targetColor, Time.deltaTime * colorTransitionSpeed);
 

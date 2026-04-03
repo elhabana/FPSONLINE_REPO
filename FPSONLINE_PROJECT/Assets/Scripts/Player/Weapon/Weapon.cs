@@ -46,6 +46,7 @@ public class Weapon : MonoBehaviourPun
     private float timeUntilAllowNextShot;
     private bool isScoped;
     private bool hasValidWeaponData;
+    private bool recoilProfileApplied;
 
     private float FireRate => weaponData.fireRate;
     private int DamagePerShot => weaponData.damagePerShot;
@@ -61,6 +62,10 @@ public class Weapon : MonoBehaviourPun
     private Vector3 RecoilPositionKick => weaponData.recoilPositionKick;
     private Vector3 RecoilRotationKick => weaponData.recoilRotationKick;
     private bool HoldRecoilWhileFiring => weaponData.holdRecoilWhileFiring;
+    private float CameraRecoilReturnSpeed => weaponData.cameraRecoilReturnSpeed;
+    private float CameraRecoilFollowSpeed => weaponData.cameraRecoilFollowSpeed;
+    private float VisualRecoilReturnSpeed => weaponData.visualRecoilReturnSpeed;
+    private float VisualRecoilFollowSpeed => weaponData.visualRecoilFollowSpeed;
 
     void Awake()
     {
@@ -82,6 +87,7 @@ public class Weapon : MonoBehaviourPun
         currentAmmoinMag = MagSize;
         UpdateAmmoUI();
         SetScopeState(false);
+        ApplyRecoilProfile();
 
         anim.clip = startClip;
         anim.Stop();
@@ -97,6 +103,7 @@ public class Weapon : MonoBehaviourPun
         if (hasValidWeaponData)
         {
             UpdateAmmoUI();
+            ApplyRecoilProfile();
         }
 
         if (PlayerSetup.Instance != null && PlayerSetup.Instance.sway != null)
@@ -107,6 +114,8 @@ public class Weapon : MonoBehaviourPun
 
     void OnDisable()
     {
+        recoilProfileApplied = false;
+
         if (PlayerSetup.Instance != null && PlayerSetup.Instance.sway != null)
         {
             PlayerSetup.Instance.sway.SetRecoilHeld(false);
@@ -118,6 +127,11 @@ public class Weapon : MonoBehaviourPun
         if (!photonView.IsMine || !hasValidWeaponData)
         {
             return;
+        }
+
+        if (!recoilProfileApplied)
+        {
+            ApplyRecoilProfile();
         }
 
         bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
@@ -160,6 +174,30 @@ public class Weapon : MonoBehaviourPun
             && !IsPlayingReloadAnimation();
 
         PlayerSetup.Instance.sway.SetRecoilHeld(shouldHoldRecoil);
+    }
+
+    private void ApplyRecoilProfile()
+    {
+        if (!photonView.IsMine || !hasValidWeaponData)
+        {
+            return;
+        }
+
+        bool appliedAnyProfile = false;
+
+        if (MouseLook.instance != null)
+        {
+            MouseLook.instance.ConfigureRecoil(CameraRecoilReturnSpeed, CameraRecoilFollowSpeed);
+            appliedAnyProfile = true;
+        }
+
+        if (PlayerSetup.Instance != null && PlayerSetup.Instance.sway != null)
+        {
+            PlayerSetup.Instance.sway.ConfigureRecoil(VisualRecoilReturnSpeed, VisualRecoilFollowSpeed);
+            appliedAnyProfile = true;
+        }
+
+        recoilProfileApplied = appliedAnyProfile;
     }
 
     private bool ValidateWeaponData()

@@ -24,5 +24,9 @@ MonoBehaviour:
   horizontalRecoil: 0.08
   recoilRandomness: 0.05
   scopedRecoilMultiplier: 0.9
+  cameraRecoilReturnSpeed: 6
+  cameraRecoilFollowSpeed: 12
+  visualRecoilReturnSpeed: 6
+  visualRecoilFollowSpeed: 14
   recoilPositionKick: {x: 0, y: 0, z: -0.11}
   recoilRotationKick: {x: -7.5, y: 0.5, z: 0.05}
