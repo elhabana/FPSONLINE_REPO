@@ -20,7 +20,7 @@ MonoBehaviour:
   pelletsCount: 8
   magSize: 2
   holdRecoilWhileFiring: 0
-  verticalRecoil: 80
+  verticalRecoil: 40
   horizontalRecoil: 0.22
   recoilRandomness: 0.12
   scopedRecoilMultiplier: 0.85

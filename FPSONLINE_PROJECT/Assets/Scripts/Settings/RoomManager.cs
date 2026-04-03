@@ -5,6 +5,7 @@ using UnityEngine;
 public class RoomManager : MonoBehaviourPunCallbacks
 {
     public static RoomManager Instance;
+    private const int MaxLobbyInputLength = 10;
 
     [Header("Room Settings")]
     [Space(10)]
@@ -27,16 +28,17 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public override void OnConnectedToMaster()
     {
         base.OnConnectedToMaster();
-        PhotonNetwork.JoinRoom(roomNameToJoin);
+        PhotonNetwork.JoinRoom(ClampLobbyInput(roomNameToJoin));
     }
 
     public void ChangeName(string nameValue)
     {
-        currentName = nameValue;
+        currentName = ClampLobbyInput(nameValue);
     }
 
     public void JoinRoomButtonPressed()
     {
+        roomNameToJoin = ClampLobbyInput(roomNameToJoin);
         Debug.Log(currentName + " esta conectado con el servidor de Photon...");
         PhotonNetwork.LocalPlayer.NickName = currentName;
         PhotonNetwork.JoinOrCreateRoom(roomNameToJoin, null, null);
@@ -61,5 +63,17 @@ public class RoomManager : MonoBehaviourPunCallbacks
     {
         Transform spawn = spawnPoints[Random.Range(0, spawnPoints.Length)];
         PhotonNetwork.Instantiate(player.name, spawn.position, Quaternion.identity);
+    }
+
+    private string ClampLobbyInput(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return string.Empty;
+        }
+
+        return value.Length <= MaxLobbyInputLength
+            ? value
+            : value.Substring(0, MaxLobbyInputLength);
     }
 }
