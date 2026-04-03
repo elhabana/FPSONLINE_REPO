@@ -46,6 +46,7 @@ MonoBehaviour:
   - RPC_SetTPWeapon
   - RPC_GetKill
   - RPC_LocalPlayerSentChatMessage
+  - RPC_RegisterKill
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 1

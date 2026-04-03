@@ -1,5 +1,5 @@
-using UnityEngine;
 using Photon.Pun;
+using UnityEngine;
 
 public class Movement : MonoBehaviourPun
 {
@@ -17,41 +17,44 @@ public class Movement : MonoBehaviourPun
     private bool isGrounded;
     private bool isSprinting;
 
-    private AnimationSyncer _animationSyncer;
+    private AnimationSyncer animationSyncer;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        _animationSyncer = GetComponent<AnimationSyncer>();
+        animationSyncer = GetComponent<AnimationSyncer>();
     }
 
     void Update()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
+
         bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
             || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
 
         if (blockInput)
         {
             input = Vector2.zero;
-            _animationSyncer.horizontal = 0f;
-            _animationSyncer.vertical = 0f;
+            animationSyncer.horizontal = 0f;
+            animationSyncer.vertical = 0f;
             isSprinting = false;
             return;
         }
 
         input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
 
-        _animationSyncer.horizontal = input.x;
-        _animationSyncer.vertical = input.y;
+        animationSyncer.horizontal = input.x;
+        animationSyncer.vertical = input.y;
 
         isSprinting = Input.GetKey(KeyCode.LeftShift);
-        
+
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-
             photonView.RPC("RPC_PlayJump", RpcTarget.Others);
-
         }
         else
         {
@@ -61,17 +64,19 @@ public class Movement : MonoBehaviourPun
 
     void FixedUpdate()
     {
-        rb.AddForce(CalculateMovement(), ForceMode.VelocityChange);
+        if (!photonView.IsMine)
+        {
+            return;
+        }
 
+        rb.AddForce(CalculateMovement(), ForceMode.VelocityChange);
         isGrounded = false;
     }
 
     Vector3 CalculateMovement()
     {
-
-        float _speedToUse = isSprinting ? sprintSpeed : walkSpeed;
-
-        Vector3 targetVelocity = transform.TransformDirection(new Vector3(input.x, 0f, input.y)) * _speedToUse;
+        float speedToUse = isSprinting ? sprintSpeed : walkSpeed;
+        Vector3 targetVelocity = transform.TransformDirection(new Vector3(input.x, 0f, input.y)) * speedToUse;
         Vector3 velocityChange = targetVelocity - rb.linearVelocity;
 
         velocityChange.x = Mathf.Clamp(velocityChange.x, -maxVelocityChange, maxVelocityChange);
@@ -84,6 +89,5 @@ public class Movement : MonoBehaviourPun
     void OnCollisionStay(Collision collision)
     {
         isGrounded = true;
-
     }
 }

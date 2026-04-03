@@ -1,22 +1,19 @@
-using UnityEngine;
 using Photon.Pun;
+using Photon.Realtime;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
-using System.Collections.Generic;
-
 
 public class PlayerHealth : MonoBehaviourPun
 {
-    
     [Header("Health Setup")]
     public int maxHealth;
 
     [Space(10)]
     [Header("UI Setup")]
-    [HideInInspector]public int health;
+    [HideInInspector] public int health;
     public TextMeshProUGUI healthText;
-    public GameObject healthBarFill; 
+    public GameObject healthBarFill;
 
     private RectTransform barRect;
 
@@ -27,49 +24,39 @@ public class PlayerHealth : MonoBehaviourPun
         UpdateUI();
     }
 
-
     private void UpdateUI()
     {
         healthText.text = $"{health}";
         float width = (float)health / maxHealth * 500f;
         barRect.sizeDelta = new Vector2(width, barRect.sizeDelta.y);
-        
     }
 
     [PunRPC]
-    public void RPC_TakeDamage(int _damage)
+    public void RPC_TakeDamage(int damage, int attackerActorNumber)
     {
-        // Evita que la lógica de muerte se ejecute varias veces si el jugador ya está muerto.
-        if (health <= 0)
+        if (!photonView.IsMine || health <= 0)
         {
             return;
         }
 
-        bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
-            || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
+        health = Mathf.Max(0, health - damage);
+        UpdateUI();
 
-        if (blockInput)
+        if (health > 0)
         {
             return;
         }
 
-        health = Mathf.Max(0, health - _damage);
+        LocalPlayerKDManager.Instance?.OnDied();
 
-        if (photonView.IsMine)
+        Player attacker = PhotonNetwork.CurrentRoom?.GetPlayer(attackerActorNumber);
+        if (attacker != null && KillfeedManager.Instance != null)
         {
-            UpdateUI();
+            KillfeedManager.Instance.photonView.RPC("RPC_RegisterKill", attacker, photonView.Owner.NickName);
+            KillfeedManager.Instance.photonView.RPC("RPC_GetKill", RpcTarget.All, attacker.NickName, photonView.Owner.NickName);
+        }
 
-            if (health <= 0)
-            {
-
-                LocalPlayerKDManager.Instance.OnDied();
-                RoomManager.Instance.RespawnPlayer();
-                PhotonNetwork.Destroy(gameObject);
-            }
-        } 
-
-
+        RoomManager.Instance?.RespawnPlayer();
+        PhotonNetwork.Destroy(gameObject);
     }
 }
-
-

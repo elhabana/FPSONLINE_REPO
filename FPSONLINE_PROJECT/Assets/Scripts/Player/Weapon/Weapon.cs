@@ -1,14 +1,6 @@
-using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using Photon.Pun;
 using TMPro;
-using UnityEngine.UI;
-using System;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using NUnit.Framework;
-
+using UnityEngine;
 
 public class Weapon : MonoBehaviourPun
 {
@@ -42,7 +34,7 @@ public class Weapon : MonoBehaviourPun
     public Transform shootPointeffectPrefab;
     public GameObject shootPointLightPrefab;
     public PhotonPlayerSoundsManager photonPlayerSoundsManager;
-    public byte shootSoundIndex = 0; 
+    public byte shootSoundIndex = 0;
 
     [Space(10)]
     [Header("Ammo Setup")]
@@ -58,29 +50,33 @@ public class Weapon : MonoBehaviourPun
     public ScopeManager scopeManager;
     public bool isScopedWeapon = false;
     public SkinnedMeshRenderer[] meshRenderers;
-    
 
     private bool isScoped = false;
 
-
     void Awake()
     {
-        Instance = this;
+        if (photonView.IsMine)
+        {
+            Instance = this;
+        }
     }
 
     void Start()
     {
-
         UpdateAmmoUI();
-
         SetScopeState(false);
 
         anim.clip = startClip;
         anim.Stop();
-
     }
+
     void Update()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
+
         bool blockInput = (ChatManager.Instance != null && ChatManager.Instance.IsChatInputActive)
             || (PlayerSetup.Instance != null && PlayerSetup.Instance.IsGameBlocked);
 
@@ -105,21 +101,20 @@ public class Weapon : MonoBehaviourPun
         SetScopeState(isScopedWeapon && Input.GetButton("Aim"));
     }
 
-    private void SetScopeState(bool _isScoped)
+    private void SetScopeState(bool scoped)
     {
-        scopeManager.SetScopeState(_isScoped);
-        
-        isScoped = _isScoped;
+        scopeManager.SetScopeState(scoped);
+        isScoped = scoped;
 
-        foreach (var _renderer in meshRenderers)
+        foreach (var rendererItem in meshRenderers)
         {
-            _renderer.enabled = !_isScoped;
+            rendererItem.enabled = !isScoped;
         }
     }
 
     private bool IsPlayingReloadAnimation()
     {
-        return  anim.isPlaying && anim.clip == reloadClip;
+        return anim.isPlaying && anim.clip == reloadClip;
     }
 
     private void Reload()
@@ -136,7 +131,6 @@ public class Weapon : MonoBehaviourPun
         ammoText.text = $"{currentAmmoinMag}/{magSize}";
     }
 
-    [PunRPC]
     void HitscanShoot()
     {
         anim.clip = shootClip;
@@ -153,43 +147,37 @@ public class Weapon : MonoBehaviourPun
 
         for (int i = 0; i < pelletsCount; i++)
         {
-            float _spreadToUse = isScoped ? spreadWhileScoped : spread;
+            float spreadToUse = isScoped ? spreadWhileScoped : spread;
+            Vector3 randomSpread = cameraTransform.right * Random.Range(-spreadToUse, spreadToUse)
+                + cameraTransform.up * Random.Range(-spreadToUse, spreadToUse);
 
-            Vector3 forwardDirection = cameraTransform.forward; 
-
-            Vector3 randomSpread = cameraTransform.right * UnityEngine.Random.Range(-_spreadToUse, +_spreadToUse) + 
-                                cameraTransform.up * UnityEngine.Random.Range(-_spreadToUse, _spreadToUse);
-
-            Vector3 finalDirection = forwardDirection + randomSpread;
-
-            finalDirection.Normalize();
-
+            Vector3 finalDirection = (cameraTransform.forward + randomSpread).normalized;
             Ray ray = new Ray(cameraTransform.position, finalDirection);
-            RaycastHit hit;
 
-            if (Physics.Raycast(ray, out hit, hitscanDistance))
+            if (!Physics.Raycast(ray, out RaycastHit hit, hitscanDistance))
             {
-                Quaternion hitRotation = Quaternion.LookRotation(hit.normal);
+                continue;
+            }
 
+            Quaternion hitRotation = Quaternion.LookRotation(hit.normal);
 
-                if (hit.transform.gameObject.CompareTag("Player"))
+            if (hit.transform.gameObject.CompareTag("Player"))
+            {
+                PhotonView hitPhotonView = hit.transform.gameObject.GetComponent<PhotonView>();
+                PlayerHealth hitPlayerHealth = hit.transform.GetComponent<PlayerHealth>();
+
+                if (hitPhotonView == null || hitPlayerHealth == null || hitPhotonView.Owner == null)
                 {
-                    hit.transform.gameObject.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.AllBuffered, damagePerShot);
-                    PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
+                    continue;
+                }
 
-                    if (hit.transform.GetComponent<PlayerHealth>().health <= 0)
-                    {
-                        playerHitAndKillsManager.GetKill(hit.transform.GetComponent<PhotonView>().Owner.NickName);
-                    }
-                    else
-                    {
-                        playerHitAndKillsManager.GetHit(damagePerShot);
-                    }
-                }
-                else
-                {
-                    PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);
-                }
+                hitPhotonView.RPC("RPC_TakeDamage", hitPhotonView.Owner, damagePerShot, PhotonNetwork.LocalPlayer.ActorNumber);
+                PhotonNetwork.Instantiate(playerHitEffectPrefab.name, hit.point, hitRotation);
+                playerHitAndKillsManager.GetHit(damagePerShot);
+            }
+            else
+            {
+                PhotonNetwork.Instantiate(concreteHitEffectPrefab.name, hit.point, hitRotation);
             }
         }
     }

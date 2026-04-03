@@ -7,11 +7,14 @@ public class WeaponSwitcher : MonoBehaviour
     public PhotonView tpWeaponManager;
 
     private float timeUntilAllowSelectNextWeapon;
-
     private int previoslySelectedWeapon = -1;
 
     void Update()
     {
+        if (!tpWeaponManager.IsMine)
+        {
+            return;
+        }
 
         timeUntilAllowSelectNextWeapon = Mathf.Max(0, timeUntilAllowSelectNextWeapon - Time.deltaTime);
 
@@ -24,7 +27,6 @@ public class WeaponSwitcher : MonoBehaviour
 
         if (Input.GetAxis("Mouse ScrollWheel") > 0 && timeUntilAllowSelectNextWeapon <= 0)
         {
-
             timeUntilAllowSelectNextWeapon = 0.1f;
 
             if (selectedWeapon >= transform.childCount - 1)
@@ -39,24 +41,23 @@ public class WeaponSwitcher : MonoBehaviour
 
         if (Input.GetAxis("Mouse ScrollWheel") < 0 && timeUntilAllowSelectNextWeapon <= 0)
         {
-
             timeUntilAllowSelectNextWeapon = 0.1f;
 
             if (selectedWeapon <= 0)
             {
                 selectedWeapon = transform.childCount - 1;
-            } else
+            }
+            else
             {
                 selectedWeapon -= 1;
             }
         }
-        
+
         SelectedWeapon();
     }
 
     void SelectedWeapon()
     {
-
         selectedWeapon = Mathf.Clamp(selectedWeapon, 0, transform.childCount - 1);
 
         for (int i = 0; i < transform.childCount; ++i)
@@ -64,12 +65,11 @@ public class WeaponSwitcher : MonoBehaviour
             transform.GetChild(i).gameObject.SetActive(i == selectedWeapon);
         }
 
-        if (selectedWeapon != previoslySelectedWeapon) tpWeaponManager.RPC("RPC_SetTPWeapon", RpcTarget.AllBuffered, (byte)selectedWeapon);
+        if (selectedWeapon != previoslySelectedWeapon)
+        {
+            tpWeaponManager.RPC("RPC_SetTPWeapon", RpcTarget.All, (byte)selectedWeapon);
+        }
 
         previoslySelectedWeapon = selectedWeapon;
-
-
     }
-
-
 }

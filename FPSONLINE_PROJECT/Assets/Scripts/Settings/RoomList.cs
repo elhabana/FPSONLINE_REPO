@@ -1,14 +1,12 @@
-using UnityEngine;
-using System.Collections;
-using Photon.Realtime;
-using System.Collections.Generic;
 using Photon.Pun;
-using TMPro.Examples;
+using Photon.Realtime;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 
 public class RoomList : MonoBehaviourPunCallbacks
 {
-
     public static RoomList Instance;
     public GameObject roomManagerGameobject;
     public RoomManager roomManager;
@@ -16,18 +14,17 @@ public class RoomList : MonoBehaviourPunCallbacks
     [Header("UI")]
     public GameObject roomListItemPrefab;
     public Transform roomListParent;
-    private List<RoomInfo> cachedRoomList = new List<RoomInfo>();
+    private readonly List<RoomInfo> cachedRoomList = new List<RoomInfo>();
 
-    public void ChangeRoomToCreateName(string _roomName)
+    public void ChangeRoomToCreateName(string roomName)
     {
-        roomManager.roomNameToJoin = _roomName;
+        roomManager.roomNameToJoin = roomName;
     }
 
     private void Awake()
     {
         Instance = this;
     }
-
 
     IEnumerator Start()
     {
@@ -38,51 +35,42 @@ public class RoomList : MonoBehaviourPunCallbacks
         }
 
         yield return new WaitUntil(() => !PhotonNetwork.IsConnected);
-
         PhotonNetwork.ConnectUsingSettings();
     }
 
     public override void OnConnectedToMaster()
     {
         base.OnConnectedToMaster();
-
         PhotonNetwork.JoinLobby();
     }
 
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
     {
-        if (cachedRoomList.Count <= 0)
+        foreach (var room in roomList)
         {
-            cachedRoomList = roomList;
-        }
-        else
-        {
-            foreach (var room in roomList)
+            int existingIndex = cachedRoomList.FindIndex(item => item.Name == room.Name);
+
+            if (room.RemovedFromList)
             {
-                for (int i = 0; i < cachedRoomList.Count; i++)
+                if (existingIndex >= 0)
                 {
-                    if (cachedRoomList[i].Name == room.Name)
-                    {
-                        List<RoomInfo> newList = cachedRoomList;
-
-                        if (room.RemovedFromList)
-                        {
-                            newList.Remove(newList[i]);
-                        }
-                        else
-                        {
-                            newList[i] = room;
-                        }
-
-                        cachedRoomList = newList;
-
-                    }
+                    cachedRoomList.RemoveAt(existingIndex);
                 }
+
+                continue;
+            }
+
+            if (existingIndex >= 0)
+            {
+                cachedRoomList[existingIndex] = room;
+            }
+            else
+            {
+                cachedRoomList.Add(room);
             }
         }
 
         UpdateUI();
-
     }
 
     void UpdateUI()
@@ -97,14 +85,13 @@ public class RoomList : MonoBehaviourPunCallbacks
             GameObject roomItem = Instantiate(roomListItemPrefab, roomListParent);
             roomItem.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = room.Name;
             roomItem.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = room.PlayerCount + "/16";
-
             roomItem.GetComponent<RoomItemButton>().RoomName = room.Name;
         }
     }
 
-    public void JoinRoomByName(string _name)
+    public void JoinRoomByName(string nameValue)
     {
-        roomManager.roomNameToJoin = _name;
+        roomManager.roomNameToJoin = nameValue;
         roomManagerGameobject.SetActive(true);
         gameObject.SetActive(false);
     }
