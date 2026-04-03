@@ -7770,7 +7770,6 @@ MonoBehaviour:
   lockCursor: 1
   smoothing: {x: 1, y: 1}
   characterBody: {fileID: 1745377562278989244}
-  recoilReturnSpeed: 16
   scoped: 0
 --- !u!114 &2955216041987669051
 MonoBehaviour:
